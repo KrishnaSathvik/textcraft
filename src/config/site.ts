@@ -8,6 +8,8 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
   '/word-counter': '/og/word-counter.png',
   '/case-converter': '/og/case-converter.png',
   '/line-breaks': '/og/line-breaks.png',
+  '/diff-checker': '/og/diff-checker.png',
+  '/lorem-ipsum': '/og/lorem-ipsum.png',
   '/text-sorter': '/og/text-sorter.png',
 };
 

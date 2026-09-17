@@ -13,6 +13,8 @@ describe('ogImageForPath', () => {
     expect(ogImageForPath('/word-counter')).toBe('https://www.textcraft.dev/og/word-counter.png');
     expect(ogImageForPath('/case-converter')).toBe('https://www.textcraft.dev/og/case-converter.png');
     expect(ogImageForPath('/line-breaks')).toBe('https://www.textcraft.dev/og/line-breaks.png');
+    expect(ogImageForPath('/diff-checker')).toBe('https://www.textcraft.dev/og/diff-checker.png');
+    expect(ogImageForPath('/lorem-ipsum')).toBe('https://www.textcraft.dev/og/lorem-ipsum.png');
     expect(ogImageForPath('/text-sorter')).toBe('https://www.textcraft.dev/og/text-sorter.png');
   });
 });

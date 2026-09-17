@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ogImageForPath } from '@/config/site';
 
 interface SEOProps {
   title: string;
@@ -18,13 +19,14 @@ export const useSEO = ({
   keywords,
   canonical,
   structuredData,
-  ogImage = 'https://www.textcraft.dev/og-image.png',
+  ogImage,
   ogType = 'website',
   twitterCard = 'summary_large_image',
   robots = 'index, follow',
 }: SEOProps) => {
   useEffect(() => {
     const siteName = 'TextCraft';
+    const resolvedOgImage = ogImage ?? ogImageForPath(window.location.pathname);
     document.title = title?.includes(siteName) ? title : `${title || ''} | ${siteName}`;
 
     updateMetaTag('name', 'description', description);
@@ -41,14 +43,14 @@ export const useSEO = ({
     updateMetaTag('property', 'og:title', title);
     updateMetaTag('property', 'og:description', description);
     updateMetaTag('property', 'og:type', ogType);
-    updateMetaTag('property', 'og:image', ogImage);
+    updateMetaTag('property', 'og:image', resolvedOgImage);
     updateMetaTag('property', 'og:url', canonical || window.location.href);
     updateMetaTag('property', 'og:site_name', siteName);
 
     updateMetaTag('name', 'twitter:card', twitterCard);
     updateMetaTag('name', 'twitter:title', title);
     updateMetaTag('name', 'twitter:description', description);
-    updateMetaTag('name', 'twitter:image', ogImage);
+    updateMetaTag('name', 'twitter:image', resolvedOgImage);
 
     if (structuredData) {
       addStructuredData(structuredData);

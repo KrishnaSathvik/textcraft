@@ -4,7 +4,7 @@ import { ToolLayout } from '@/components/layouts/ToolLayout';
 import { BlogPostSections } from '@/components/blog/BlogPostSections';
 import { useSEO } from '@/hooks/useSEO';
 import { getBlogPostBySlug } from '@/data/blogPosts';
-import { SITE_URL } from '@/config/site';
+import { SITE_URL, ogImageForPath } from '@/config/site';
 import {
   buildBlogStructuredData,
   getBlogSeoDescription,
@@ -24,6 +24,7 @@ export const BlogPost = () => {
     canonical: post ? `${SITE_URL}/blog/${post.slug}` : `${SITE_URL}/blog`,
     ogType: post ? 'article' : 'website',
     robots: post ? 'index, follow' : 'noindex, nofollow',
+    ogImage: post ? ogImageForPath(getPrimaryTool(post)?.path) : undefined,
     structuredData: post ? buildBlogStructuredData(post) : undefined,
   });
 

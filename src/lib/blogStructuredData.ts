@@ -1,5 +1,5 @@
 import type { BlogPost, BlogFaq } from '@/types/blog';
-import { SITE_URL, OG_IMAGE } from '@/config/site';
+import { SITE_URL, ogImageForPath } from '@/config/site';
 
 export const TOOL_BY_SLUG: Record<string, { name: string; path: string }> = {
   'word-counter': { name: 'Word Counter', path: '/word-counter' },
@@ -48,7 +48,7 @@ export function buildArticleSchema(post: BlogPost) {
     dateModified: modified,
     author: { '@type': 'Organization', name: post.author },
     publisher: { '@type': 'Organization', name: 'TextCraft', url: SITE_URL },
-    image: OG_IMAGE,
+    image: ogImageForPath(getPrimaryTool(post)?.path),
   };
 }
 

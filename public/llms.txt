@@ -1,0 +1,33 @@
+# TextCraft
+
+> TextCraft provides free, privacy-first browser-based text processing tools.
+> Tools run locally in the user's browser and include word counting,
+> case conversion, line-break cleanup, text diffing, lorem ipsum generation,
+> and list sorting.
+
+## Tools
+
+- [Word Counter](https://www.textcraft.dev/word-counter): Count words, characters, sentences, and paragraphs locally in the browser.
+- [Case Converter](https://www.textcraft.dev/case-converter): Convert text between uppercase, lowercase, title case, camelCase, kebab-case, and snake_case.
+- [Line Breaks Remover](https://www.textcraft.dev/line-breaks): Remove extra line breaks and clean text pasted from PDFs, Word, emails, and newsletters.
+- [Text Diff Checker](https://www.textcraft.dev/diff-checker): Compare two text versions side by side and highlight additions, deletions, and changes.
+- [Lorem Ipsum Generator](https://www.textcraft.dev/lorem-ipsum): Generate placeholder text by words, sentences, or paragraphs for mockups and layouts.
+- [Text Sorter](https://www.textcraft.dev/text-sorter): Sort lines alphabetically, remove duplicates, reverse order, and clean pasted lists.
+
+## Guides
+
+- [Text Processing Guides](https://www.textcraft.dev/blog): Practical references for word counts, case conversion, diffs, line breaks, and list cleanup.
+- [How Many Words Should a Blog Post Be?](https://www.textcraft.dev/blog/how-many-words-should-a-blog-post-be): Practical word-count ranges for blog posts, plus reading and speaking time.
+- [Title Case vs Sentence Case](https://www.textcraft.dev/blog/title-case-vs-sentence-case-headlines): When to use title case or sentence case for headlines and UI copy.
+- [Fix Broken Line Breaks](https://www.textcraft.dev/blog/fix-broken-line-breaks-newsletter-paste): Clean line breaks when pasting from PDFs, Word, emails, and newsletters.
+
+## About
+
+- [About TextCraft](https://www.textcraft.dev/about)
+- [Privacy](https://www.textcraft.dev/privacy)
+- [FAQ](https://www.textcraft.dev/faq)
+
+## Related sites
+
+- [ByteToolBox](https://www.bytetoolbox.com/): Developer tools for JSON, Base64, hashes, UUIDs, regex, and timestamps.
+- [SecureTools](https://www.securetools.dev/): Browser-based security tools for passwords, encryption, 2FA, and privacy.

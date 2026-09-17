@@ -2,14 +2,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { allSeoRoutes } from '../src/config/seoRoutes.ts';
-import { SITE_URL } from '../src/config/site.ts';
+import { ogImageForPath, SITE_URL } from '../src/config/site.ts';
+import { buildLlmsTxt, buildRobotsTxt } from '../src/lib/discoveryFiles.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
 const distDir = join(rootDir, 'dist');
 const publicDir = join(rootDir, 'public');
-
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 function setTitle(html: string, title: string): string {
   return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
@@ -51,6 +50,7 @@ function escapeAttr(value: string): string {
 function applySeo(html: string, route: (typeof allSeoRoutes)[number]): string {
   const canonical = `${SITE_URL}${route.path === '/' ? '' : route.path}`;
   const fullTitle = route.title.includes('TextCraft') ? route.title : `${route.title} | TextCraft`;
+  const ogImage = route.ogImage ?? ogImageForPath(route.path);
 
   let result = html;
   result = setTitle(result, fullTitle);
@@ -61,11 +61,11 @@ function applySeo(html: string, route: (typeof allSeoRoutes)[number]): string {
   result = setMeta(result, 'property', 'og:description', route.description);
   result = setMeta(result, 'property', 'og:url', canonical);
   result = setMeta(result, 'property', 'og:type', route.ogType ?? 'website');
-  result = setMeta(result, 'property', 'og:image', OG_IMAGE);
+  result = setMeta(result, 'property', 'og:image', ogImage);
   result = setMeta(result, 'name', 'twitter:card', 'summary_large_image');
   result = setMeta(result, 'name', 'twitter:title', fullTitle);
   result = setMeta(result, 'name', 'twitter:description', route.description);
-  result = setMeta(result, 'name', 'twitter:image', OG_IMAGE);
+  result = setMeta(result, 'name', 'twitter:image', ogImage);
   if (route.keywords) {
     result = setMeta(result, 'name', 'keywords', route.keywords);
   }
@@ -119,6 +119,18 @@ ${urls.join('\n\n')}
   }
 }
 
+function writePublicAndDist(filename: string, contents: string) {
+  writeFileSync(join(publicDir, filename), contents, 'utf8');
+  if (existsSync(distDir)) {
+    writeFileSync(join(distDir, filename), contents, 'utf8');
+  }
+}
+
+function generateDiscoveryFiles() {
+  writePublicAndDist('robots.txt', buildRobotsTxt());
+  writePublicAndDist('llms.txt', buildLlmsTxt());
+}
+
 function main() {
   const baseHtmlPath = join(distDir, 'index.html');
   if (!existsSync(baseHtmlPath)) {
@@ -133,7 +145,10 @@ function main() {
   }
 
   generateSitemap();
-  console.log(`Generated ${allSeoRoutes.length} prerendered HTML shells and sitemap.xml`);
+  generateDiscoveryFiles();
+  console.log(
+    `Generated ${allSeoRoutes.length} prerendered HTML shells, sitemap.xml, robots.txt, and llms.txt`
+  );
 }
 
 main();

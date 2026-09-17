@@ -1,15 +1,11 @@
 import { join } from 'path';
-import { SITE_URL } from './site';
+import { SITE_URL, ogImageForPath } from './site';
 import { blogPosts } from '@/data/blogPosts';
 import {
   buildBlogStructuredData,
   getBlogSeoDescription,
   getBlogSeoTitle,
-} from '@/lib/blogStructuredData';
-import {
-  buildBlogStructuredData,
-  getBlogSeoDescription,
-  getBlogSeoTitle,
+  getPrimaryTool,
 } from '@/lib/blogStructuredData';
 
 export interface SeoRouteConfig {
@@ -19,6 +15,7 @@ export interface SeoRouteConfig {
   keywords?: string;
   ogType?: string;
   robots?: string;
+  ogImage?: string;
   structuredData?: Record<string, unknown>;
 }
 
@@ -184,6 +181,7 @@ export const blogSeoRoutes: SeoRouteConfig[] = blogPosts.map((post) => ({
   description: getBlogSeoDescription(post),
   keywords: post.tags.join(', '),
   ogType: 'article',
+  ogImage: ogImageForPath(getPrimaryTool(post)?.path),
   structuredData: buildBlogStructuredData(post),
 }));
 

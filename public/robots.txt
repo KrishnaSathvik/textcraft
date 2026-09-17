@@ -1,4 +1,30 @@
+# TextCraft
+# https://www.textcraft.dev
+
 User-agent: *
+Allow: /
+
+# Search and discovery
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Training — separate from search. Currently: allow
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://www.textcraft.dev/sitemap.xml

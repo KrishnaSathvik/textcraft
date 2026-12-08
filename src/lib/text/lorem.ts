@@ -68,3 +68,20 @@ export interface LoremOptions {
   count: number;
   startWithLorem: boolean;
 }
+const LOREM_OPENER = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
+
+/**
+ * Make generated text start with the classic "Lorem ipsum" opener while
+ * keeping the requested word / sentence / paragraph count exact.
+ */
+export const applyLoremStart = (text: string, format: LoremOptions['format']): string => {
+  if (!text || text.toLowerCase().startsWith('lorem')) return text;
+  if (format === 'words') {
+    const words = text.split(' ');
+    const opener = ['Lorem', 'ipsum'];
+    for (let i = 0; i < Math.min(opener.length, words.length); i++) words[i] = opener[i];
+    return words.join(' ');
+  }
+  // Replace the first sentence rather than prepending one.
+  return text.replace(/^[^.]*\./, LOREM_OPENER);
+};

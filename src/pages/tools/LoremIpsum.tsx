@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { genWords, genSentences, genParagraphs, loremTypes, LoremType } from '@/lib/text/lorem';
+import { genWords, genSentences, genParagraphs, applyLoremStart, loremTypes, LoremType } from '@/lib/text/lorem';
 import { useSEO } from '@/hooks/useSEO';
 import { RelatedTools } from '@/components/RelatedTools';
 import { SITE_URL } from '@/config/site';
@@ -63,12 +63,8 @@ export default function LoremIpsumPage() {
         break;
     }
 
-    if (startWithLorem && loremType === 'classic' && result && !result.toLowerCase().startsWith('lorem')) {
-      if (format === 'words') {
-        result = 'Lorem ipsum ' + result;
-      } else {
-        result = result.replace(/^[a-z]/i, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. $&');
-      }
+    if (startWithLorem && loremType === 'classic') {
+      result = applyLoremStart(result, format);
     }
 
     if (htmlFormat && format === 'paragraphs') {

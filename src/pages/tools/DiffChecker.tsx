@@ -6,7 +6,7 @@ import { DownloadButton } from '@/components/ui/DownloadButton';
 import { Button } from '@/components/ui/button';
 import { ToolPanel } from '@/components/tools/ToolPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { diffLines, diffWords, generateUnifiedDiff } from '@/lib/text/diff';
+import { diffLines, diffWords, generateUnifiedDiff, computeSimilarity } from '@/lib/text/diff';
 import { useSEO } from '@/hooks/useSEO';
 import { RelatedTools } from '@/components/RelatedTools';
 import { SITE_URL } from '@/config/site';
@@ -45,6 +45,8 @@ export default function DiffCheckerPage() {
     if (!text1 && !text2) return null;
     return diffMode === 'lines' ? diffLines(text1, text2) : diffWords(text1, text2);
   }, [text1, text2, diffMode]);
+
+  const similarity = useMemo(() => computeSimilarity(text1, text2), [text1, text2]);
 
   const unifiedDiff = useMemo(() => {
     if (!text1 && !text2) return '';
@@ -200,7 +202,7 @@ export default function DiffCheckerPage() {
                   </div>
                   <div className="bg-blue-500/10 rounded-lg p-2 sm:p-3 border border-blue-500/20">
                     <div className="text-lg sm:text-2xl font-bold text-blue-400">
-                      {Math.round(((diffResult.chunks.filter(c => c.type === 'equal').length) / diffResult.chunks.length) * 100)}%
+                      {similarity}%
                     </div>
                     <div className="text-xs sm:text-sm text-muted-foreground">Similarity</div>
                   </div>

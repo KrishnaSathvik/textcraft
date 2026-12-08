@@ -113,3 +113,24 @@ export const generateUnifiedDiff = (text1: string, text2: string, filename1: str
   
   return result;
 };
+
+/**
+ * Word-level similarity (0-100) between two texts, independent of diff mode.
+ * Uses the longest common subsequence of words: 2 * LCS / (words1 + words2).
+ */
+export const computeSimilarity = (text1: string, text2: string): number => {
+  const a = text1.split(/\s+/).filter(Boolean);
+  const b = text2.split(/\s+/).filter(Boolean);
+  if (a.length === 0 && b.length === 0) return 100;
+  if (a.length === 0 || b.length === 0) return 0;
+
+  let prev = new Array<number>(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = new Array<number>(b.length + 1).fill(0);
+    for (let j = 1; j <= b.length; j++) {
+      curr[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], curr[j - 1]);
+    }
+    prev = curr;
+  }
+  return Math.round(((2 * prev[b.length]) / (a.length + b.length)) * 100);
+};

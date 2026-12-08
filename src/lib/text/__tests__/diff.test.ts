@@ -15,3 +15,11 @@ describe('computeSimilarity', () => {
     expect(computeSimilarity('abc', '')).toBe(0);
   });
 });
+
+import { diffLines, formatDiffAsText } from '../diff';
+
+describe('formatDiffAsText', () => {
+  it('prefixes chunks with +/-/space', () => {
+    expect(formatDiffAsText(diffLines('a\nb', 'a\nc'))).toBe('  a\n- b\n+ c');
+  });
+});

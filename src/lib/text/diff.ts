@@ -134,3 +134,9 @@ export const computeSimilarity = (text1: string, text2: string): number => {
   }
   return Math.round(((2 * prev[b.length]) / (a.length + b.length)) * 100);
 };
+
+/** Plain-text rendering of a visual diff: one chunk per line prefixed with +, - or a space. */
+export const formatDiffAsText = (diff: DiffResult): string =>
+  diff.chunks
+    .map((c) => `${c.type === 'insert' ? '+' : c.type === 'delete' ? '-' : ' '} ${c.content ?? ''}`)
+    .join('\n');

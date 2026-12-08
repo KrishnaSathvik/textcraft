@@ -6,6 +6,10 @@ export interface TextStats {
   paragraphs: number;
   readingTimeMin: number;
   speakingTimeMin: number;
+  /** Reading time in seconds (225 wpm), for sub-minute precision. */
+  readingTimeSec: number;
+  /** Speaking time in seconds (130 wpm), for sub-minute precision. */
+  speakingTimeSec: number;
   lines: number;
 }
 
@@ -19,6 +23,8 @@ export const countStats = (text: string): TextStats => {
       paragraphs: 0,
       readingTimeMin: 0,
       speakingTimeMin: 0,
+      readingTimeSec: 0,
+      speakingTimeSec: 0,
       lines: 0,
     };
   }
@@ -53,6 +59,8 @@ export const countStats = (text: string): TextStats => {
     paragraphs,
     readingTimeMin,
     speakingTimeMin,
+    readingTimeSec: Math.round((words / 225) * 60),
+    speakingTimeSec: Math.round((words / 130) * 60),
     lines,
   };
 };
@@ -65,4 +73,13 @@ export const formatReadingTime = (minutes: number): string => {
   const hours = Math.floor(minutes / 60);
   const mins = minutes % 60;
   return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+};
+/**
+ * Format a duration in seconds: seconds under a minute ("15 sec"),
+ * otherwise rounded minutes / hours via formatReadingTime.
+ */
+export const formatDuration = (seconds: number): string => {
+  if (seconds <= 0) return "0 sec";
+  if (seconds < 60) return `${seconds} sec`;
+  return formatReadingTime(Math.round(seconds / 60));
 };

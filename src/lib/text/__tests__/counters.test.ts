@@ -99,3 +99,21 @@ describe('Text Counters', () => {
     })
   })
 })
+import { formatDuration } from '../counters'
+
+describe('sub-minute reading time', () => {
+  it('reports seconds for short texts', () => {
+    const text = Array.from({ length: 57 }, () => 'word').join(' ')
+    const stats = countStats(text)
+    expect(stats.readingTimeSec).toBe(15)
+    expect(formatDuration(stats.readingTimeSec)).toBe('15 sec')
+    expect(formatDuration(stats.speakingTimeSec)).toBe('26 sec')
+  })
+
+  it('falls back to minutes for longer texts', () => {
+    expect(formatDuration(0)).toBe('0 sec')
+    expect(formatDuration(60)).toBe('1 min')
+    expect(formatDuration(150)).toBe('3 min')
+    expect(formatDuration(5400)).toBe('1h 30m')
+  })
+})

@@ -33,7 +33,11 @@ export interface SortResult {
  * @param option - Sorting option to apply
  * @returns SortResult with sorted text and statistics
  */
-export function sortText(text: string, option: SortOption): SortResult {
+export function sortText(
+  text: string,
+  option: SortOption,
+  opts: { removeDuplicates?: boolean } = {}
+): SortResult {
   if (!text.trim()) {
     return {
       sortedText: '',
@@ -43,10 +47,13 @@ export function sortText(text: string, option: SortOption): SortResult {
     };
   }
 
-  const lines = text.split('\n');
-  const originalLineCount = lines.length;
+  const originalLineCount = text.split('\n').length;
+  // Optional de-duplication pass that combines with any sort option.
+  const lines = opts.removeDuplicates
+    ? Array.from(new Set(text.split('\n')))
+    : text.split('\n');
   let processedLines = [...lines];
-  let duplicatesRemoved = 0;
+  let duplicatesRemoved = originalLineCount - lines.length;
 
   switch (option) {
     case 'alphabetical-asc':

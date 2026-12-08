@@ -6,7 +6,7 @@ import { DownloadButton } from '@/components/ui/DownloadButton';
 import { Button } from '@/components/ui/button';
 import { ToolPanel } from '@/components/tools/ToolPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { diffLines, diffWords, generateUnifiedDiff, computeSimilarity } from '@/lib/text/diff';
+import { diffLines, diffWords, generateUnifiedDiff, computeSimilarity, formatDiffAsText } from '@/lib/text/diff';
 import { useSEO } from '@/hooks/useSEO';
 import { RelatedTools } from '@/components/RelatedTools';
 import { SITE_URL } from '@/config/site';
@@ -45,6 +45,8 @@ export default function DiffCheckerPage() {
     if (!text1 && !text2) return null;
     return diffMode === 'lines' ? diffLines(text1, text2) : diffWords(text1, text2);
   }, [text1, text2, diffMode]);
+
+  const visualDiffText = useMemo(() => (diffResult ? formatDiffAsText(diffResult) : ''), [diffResult]);
 
   const similarity = useMemo(() => computeSimilarity(text1, text2), [text1, text2]);
 
@@ -217,7 +219,21 @@ export default function DiffCheckerPage() {
               </TabsList>
 
               <TabsContent value="visual" className="space-y-4">
-                <ToolPanel title="Visual differences" bodyClassName="max-h-96 overflow-y-auto">
+                <ToolPanel
+                  title="Visual differences"
+                  bodyClassName="max-h-96 overflow-y-auto"
+                  headerExtra={
+                    <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                      <CopyButton text={visualDiffText} disabled={!visualDiffText} size="sm" />
+                      <DownloadButton
+                        content={visualDiffText}
+                        filename="diff.txt"
+                        disabled={!visualDiffText}
+                        size="sm"
+                      />
+                    </div>
+                  }
+                >
                     {renderDiff()}
                 </ToolPanel>
               </TabsContent>

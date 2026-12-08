@@ -54,13 +54,14 @@ const cleanupOptionsList = [
 export default function LineBreaksPage() {
   const [text, setText] = useState('');
   const [previousText, setPreviousText] = useState('');
+  // Sensible defaults so pasted text is cleaned immediately; users can untick any option.
   const [options, setOptions] = useState<CleanupOptions>({
-    removeExtraBlankLines: false,
-    trimTrailingSpaces: false,
-    joinLines: false,
+    removeExtraBlankLines: true,
+    trimTrailingSpaces: true,
+    joinLines: true,
     smartToAsciiQuotes: false,
-    removeExtraSpaces: false,
-    normalizeLineBreaks: false
+    removeExtraSpaces: true,
+    normalizeLineBreaks: true
   });
 
   useSEO({

@@ -5,7 +5,7 @@ import { StatsPill, StatsGrid } from '@/components/ui/StatsPill';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { DownloadButton } from '@/components/ui/DownloadButton';
 import { Button } from '@/components/ui/button';
-import { countStats, formatReadingTime } from '@/lib/text/counters';
+import { countStats, formatDuration } from '@/lib/text/counters';
 import { useSEO } from '@/hooks/useSEO';
 import { trackTextProcessing, trackInteraction } from '@/lib/analytics';
 import { Trash2, BookOpen, Mic } from 'lucide-react';
@@ -119,7 +119,7 @@ export default function WordCounterPage() {
               Reading Time
             </h3>
             <p className="text-xl sm:text-2xl font-bold text-primary">
-              {formatReadingTime(stats.readingTimeMin)}
+              {formatDuration(stats.readingTimeSec)}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               Average 225 words per minute
@@ -132,7 +132,7 @@ export default function WordCounterPage() {
               Speaking Time
             </h3>
             <p className="text-xl sm:text-2xl font-bold text-primary">
-              {formatReadingTime(stats.speakingTimeMin)}
+              {formatDuration(stats.speakingTimeSec)}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               Average 130 words per minute

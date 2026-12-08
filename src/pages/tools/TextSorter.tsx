@@ -21,6 +21,7 @@ import { Trash2, FileText, Zap, CheckCircle } from 'lucide-react';
 export default function TextSorterPage() {
   const [text, setText] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('alphabetical-asc');
+  const [removeDuplicates, setRemoveDuplicates] = useState(false);
 
   const sortResult = useMemo(() => {
     if (!text.trim()) {
@@ -31,8 +32,8 @@ export default function TextSorterPage() {
         duplicatesRemoved: 0
       };
     }
-    return sortText(text, sortOption);
-  }, [text, sortOption]);
+    return sortText(text, sortOption, { removeDuplicates });
+  }, [text, sortOption, removeDuplicates]);
 
   useSEO({
     title: 'Text Sorter - Free Online Text Organization Tool | TextCraft',
@@ -175,6 +176,23 @@ export default function TextSorterPage() {
                 </label>
               ))}
             </div>
+                    <label
+              htmlFor="also-remove-duplicates"
+              className="mt-3 flex items-center gap-2.5 p-2.5 rounded-md border border-border cursor-pointer hover:border-primary/20 hover:bg-hover min-h-[44px]"
+            >
+              <input
+                type="checkbox"
+                id="also-remove-duplicates"
+                checked={removeDuplicates || sortOption === 'remove-duplicates'}
+                disabled={sortOption === 'remove-duplicates'}
+                onChange={(e) => setRemoveDuplicates(e.target.checked)}
+                className="w-4 h-4 text-primary shrink-0"
+              />
+              <span className="min-w-0">
+                <span className="font-medium text-sm block">Also remove duplicate lines</span>
+                <span className="text-xs text-muted-foreground leading-snug">Combine de-duplication with the selected sort in one pass</span>
+              </span>
+            </label>
         </ToolPanel>
 
         {text && (

@@ -43,15 +43,15 @@ export const FAQ = () => {
       items: [
         {
           question: "Is my data safe with TextCraft?",
-          answer: "Absolutely! All text processing happens locally in your browser. Your data never leaves your device and is never sent to our servers. This ensures maximum privacy and security."
+          answer: "Yes. All text processing happens locally in your browser, so the text you paste never leaves your device and is never sent to our servers. The only data we collect is anonymous usage statistics through Google Analytics (pages visited, device type, country) — never the text you process."
         },
         {
           question: "Do you store any of my data?",
-          answer: "No, we don't store any of your data. Everything is processed locally in your browser, and we have no access to your files, text, or any other information you process with our tools."
+          answer: "No, we don't store any of the text you process. Everything is processed locally in your browser, and we have no access to your files, text, or any other information you process with our tools."
         },
         {
           question: "Do you use cookies?",
-          answer: "We only use essential cookies for functionality (like remembering your theme preference) and analytics (to understand how our tools are used). We don't use tracking cookies or collect personal information."
+          answer: "Only Google Analytics cookies, which we use to count visits and see which tools are popular. They never contain your text. We don't show ads or use advertising cookies, and your theme preference is stored in your browser's local storage, not a cookie. See the Privacy Policy for details."
         },
         {
           question: "Can I use TextCraft offline?",

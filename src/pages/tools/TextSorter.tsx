@@ -18,6 +18,8 @@ import type { ToolExample } from '@/types/tool';
 import { trackTextProcessing, trackInteraction } from '@/lib/analytics';
 import { Trash2, FileText, Zap, CheckCircle } from 'lucide-react';
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 export default function TextSorterPage() {
   const [text, setText] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('alphabetical-asc');
@@ -29,7 +31,8 @@ export default function TextSorterPage() {
         sortedText: '',
         originalLineCount: 0,
         processedLineCount: 0,
-        duplicatesRemoved: 0
+        duplicatesRemoved: 0,
+        blankLinesRemoved: 0
       };
     }
     return sortText(text, sortOption, { removeDuplicates });
@@ -84,7 +87,7 @@ export default function TextSorterPage() {
       metrics={
         <StatsGrid>
           <StatsPill label="Total lines" value={sortResult.originalLineCount} variant="accent" />
-          <StatsPill label="Processed" value={sortResult.processedLineCount} />
+          <StatsPill label="Output lines" value={sortResult.processedLineCount} />
           <StatsPill label="Duplicates removed" value={sortResult.duplicatesRemoved} />
         </StatsGrid>
       }
@@ -134,10 +137,11 @@ export default function TextSorterPage() {
                 Clear
               </Button>
               <div className="flex flex-wrap gap-2 sm:ml-auto">
-                <CopyButton text={sortResult.sortedText} />
+                <CopyButton text={sortResult.sortedText} disabled={!sortResult.sortedText} />
                 <DownloadButton 
                   content={sortResult.sortedText} 
                   filename="sorted-text.txt"
+                  disabled={!sortResult.sortedText}
                 />
               </div>
             </ToolActionBar>
@@ -198,8 +202,9 @@ export default function TextSorterPage() {
         {text && (
           <div className="tool-surface p-3 text-xs sm:text-sm text-muted-foreground">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <p>• Duplicate removal: <strong className="text-foreground">{sortResult.duplicatesRemoved} lines removed</strong></p>
-              <p>• Sort method: <strong className="text-foreground">{sortOption.replace('-', ' ')}</strong></p>
+              <p>• Duplicates removed: <strong className="text-foreground">{plural(sortResult.duplicatesRemoved, 'line')}</strong></p>
+              <p>• Blank lines removed: <strong className="text-foreground">{plural(sortResult.blankLinesRemoved, 'line')}</strong></p>
+              <p>• Sort method: <strong className="text-foreground">{sortOptions.find((o) => o.value === sortOption)?.label}</strong></p>
             </div>
           </div>
         )}

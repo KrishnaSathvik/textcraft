@@ -30,9 +30,10 @@ const Breadcrumb = ({ items, className = "" }: BreadcrumbProps) => {
       const isLast = index === pathSegments.length - 1;
       
       // Convert segment to readable label
+      const ACRONYMS: Record<string, string> = { faq: 'FAQ' };
       const label = segment
         .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .map(word => ACRONYMS[word.toLowerCase()] ?? word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
       
       breadcrumbs.push({

@@ -5,13 +5,13 @@ import { useSEO } from '@/hooks/useSEO';
  * Privacy Policy page for TextCraft
  * 
  * This page outlines our privacy practices and data handling policies.
- * Essential for AdSense approval and user trust.
+ * Keep this consistent with the FAQ and Comparisons pages.
  */
 export const PrivacyPolicy = () => {
   useSEO({
     title: 'Privacy Policy - TextCraft Text Processing Tools | Data Protection & Privacy',
-    description: 'Learn how TextCraft protects your privacy and handles your data. All processing happens locally in your browser. No data collection, no tracking, complete privacy.',
-    keywords: 'privacy policy, data protection, privacy-focused, no tracking, local processing, browser-based tools, GDPR compliant, user privacy',
+    description: 'Learn how TextCraft protects your privacy and handles your data. All processing happens locally in your browser. Your text never leaves your device; we use Google Analytics for anonymous usage statistics.',
+    keywords: 'privacy policy, data protection, privacy-focused, local processing, browser-based tools, GDPR compliant, user privacy',
     canonical: 'https://www.textcraft.dev/privacy',
     structuredData: {
       '@context': 'https://schema.org',
@@ -36,10 +36,6 @@ export const PrivacyPolicy = () => {
     >
       <div className="p-6 max-w-4xl mx-auto">
         <div className="prose prose-gray dark:prose-invert max-w-none">
-          <p className="text-muted-foreground mb-6">
-            <strong>Last updated:</strong> {new Date().toLocaleDateString()}
-          </p>
-
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4">Our Commitment to Privacy</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -89,19 +85,18 @@ export const PrivacyPolicy = () => {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4">Cookies and Local Storage</h2>
             
-            <h3 className="text-xl font-semibold text-foreground mb-3">Essential Cookies</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-3">Analytics Cookies</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We use cookies only for essential functionality:
+              The only cookies set on TextCraft are Google Analytics cookies, used to count visits and
+              understand which tools are used. They are analytics cookies, not essential cookies, and
+              they never contain the text you process. You can block them with your browser's cookie
+              settings or an analytics opt-out extension without affecting any tool.
             </p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2 mb-6">
-              <li><strong>Theme preference:</strong> Remember your dark/light mode choice</li>
-              <li><strong>Analytics:</strong> Google Analytics cookies for usage statistics</li>
-            </ul>
 
             <h3 className="text-xl font-semibold text-foreground mb-3">Local Storage</h3>
             <p className="text-muted-foreground leading-relaxed">
-              Some tools may use browser local storage to remember your preferences 
-              (like word counter settings or case converter options). This data stays on your device only.
+              Your dark/light theme choice and some tool preferences are saved in your browser's
+              local storage. This data stays on your device only and is never sent to us.
             </p>
           </section>
 
@@ -114,10 +109,9 @@ export const PrivacyPolicy = () => {
               Google Analytics may set cookies and collect data according to their privacy policy.
             </p>
 
-            <h3 className="text-xl font-semibold text-foreground mb-3">Google AdSense</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-3">Advertising</h3>
             <p className="text-muted-foreground leading-relaxed">
-              We may display advertisements through Google AdSense. AdSense may use cookies 
-              to serve relevant ads based on your browsing history.
+              TextCraft does not show advertisements and sets no advertising cookies.
             </p>
           </section>
 
@@ -145,7 +139,7 @@ export const PrivacyPolicy = () => {
             <h2 className="text-2xl font-bold text-foreground mb-4">Changes to This Policy</h2>
             <p className="text-muted-foreground leading-relaxed">
               We may update this privacy policy from time to time. We will notify you of any 
-              changes by posting the new policy on this page and updating the "Last updated" date.
+              changes by posting the new policy on this page.
             </p>
           </section>
 
@@ -164,8 +158,8 @@ export const PrivacyPolicy = () => {
           <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mt-8">
             <h3 className="font-semibold text-blue-700 dark:text-blue-300 mb-2">💡 Privacy-First Design</h3>
             <p className="text-blue-600 dark:text-blue-400 text-sm">
-              TextCraft was designed with privacy in mind. Your data never leaves your device, 
-              ensuring maximum security and privacy for all your text processing work.
+              TextCraft was designed with privacy in mind. The text you process never leaves your device;
+              the only data collected is anonymous Google Analytics usage statistics.
             </p>
           </div>
         </div>

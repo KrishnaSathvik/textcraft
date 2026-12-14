@@ -24,6 +24,8 @@ export interface SortResult {
   originalLineCount: number;
   processedLineCount: number;
   duplicatesRemoved: number;
+  /** Empty / whitespace-only lines dropped (every mode drops them). */
+  blankLinesRemoved: number;
 }
 
 /**
@@ -43,17 +45,20 @@ export function sortText(
       sortedText: '',
       originalLineCount: 0,
       processedLineCount: 0,
-      duplicatesRemoved: 0
+      duplicatesRemoved: 0,
+      blankLinesRemoved: 0
     };
   }
 
-  const originalLineCount = text.split('\n').length;
-  // Optional de-duplication pass that combines with any sort option.
-  const lines = opts.removeDuplicates
-    ? Array.from(new Set(text.split('\n')))
-    : text.split('\n');
+  const allLines = text.split('\n');
+  const originalLineCount = allLines.length;
+  // Blank lines are dropped in every mode so the output is consistent.
+  const nonBlank = allLines.filter((l) => l.trim() !== '');
+  const blankLinesRemoved = originalLineCount - nonBlank.length;
+  // Optional de-duplication pass (case-sensitive) that combines with any sort option.
+  const lines = opts.removeDuplicates ? Array.from(new Set(nonBlank)) : nonBlank;
   let processedLines = [...lines];
-  let duplicatesRemoved = originalLineCount - lines.length;
+  let duplicatesRemoved = nonBlank.length - lines.length;
 
   switch (option) {
     case 'alphabetical-asc':
@@ -75,7 +80,7 @@ export function sortText(
     case 'remove-duplicates': {
       const uniqueLines = new Set(lines);
       processedLines = Array.from(uniqueLines);
-      duplicatesRemoved = originalLineCount - processedLines.length;
+      duplicatesRemoved = nonBlank.length - processedLines.length;
       break;
     }
 
@@ -113,7 +118,8 @@ export function sortText(
     sortedText: processedLines.join('\n'),
     originalLineCount,
     processedLineCount: processedLines.length,
-    duplicatesRemoved
+    duplicatesRemoved,
+    blankLinesRemoved
   };
 }
 
@@ -144,7 +150,7 @@ export const sortOptions = [
   {
     value: 'remove-duplicates' as SortOption,
     label: 'Remove Duplicates',
-    description: 'Remove duplicate lines, keeping only unique ones'
+    description: 'Remove exact duplicate lines (case-sensitive), keeping original order'
   },
   {
     value: 'reverse-lines' as SortOption,

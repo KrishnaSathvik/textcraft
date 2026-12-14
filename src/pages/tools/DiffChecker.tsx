@@ -120,6 +120,7 @@ export default function DiffCheckerPage() {
           <p className="text-xs text-muted-foreground leading-relaxed">
             <strong className="text-foreground font-medium">Line Diff</strong> compares whole lines — best for documents and drafts.
             {' '}<strong className="text-foreground font-medium">Word Diff</strong> highlights word-level edits within lines.
+            {' '}Similarity is measured on words in both modes.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button

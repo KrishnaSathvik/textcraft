@@ -5,7 +5,7 @@ import { useSEO } from '@/hooks/useSEO';
  * Terms of Service page for TextCraft
  * 
  * This page outlines the terms and conditions for using TextCraft.
- * Essential for AdSense approval and legal compliance.
+ * Keep this consistent with the Privacy Policy.
  */
 export const TermsOfService = () => {
   useSEO({
@@ -36,10 +36,6 @@ export const TermsOfService = () => {
     >
       <div className="p-6 max-w-4xl mx-auto">
         <div className="prose prose-gray dark:prose-invert max-w-none">
-          <p className="text-muted-foreground mb-6">
-            <strong>Last updated:</strong> {new Date().toLocaleDateString()}
-          </p>
-
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-foreground mb-4">Agreement to Terms</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -59,6 +55,7 @@ export const TermsOfService = () => {
               <li>Line Breaks Remover - Clean up and normalize text whitespace and formatting</li>
               <li>Text Diff Checker - Compare two texts and highlight differences</li>
               <li>Lorem Ipsum Generator - Generate placeholder text for projects and mockups</li>
+              <li>Text Sorter - Sort lines, reverse order, and remove duplicate lines</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed">
               All tools process data locally in your browser and do not send data to our servers.
@@ -151,10 +148,10 @@ export const TermsOfService = () => {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-4">Advertisements</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-4">Analytics</h2>
             <p className="text-muted-foreground leading-relaxed">
-              TextCraft may display advertisements through Google AdSense or other advertising 
-              networks. We are not responsible for the content of third-party advertisements.
+              TextCraft uses Google Analytics to collect anonymous usage statistics. See the
+              Privacy Policy for details. TextCraft does not display advertisements.
             </p>
           </section>
 
@@ -170,8 +167,7 @@ export const TermsOfService = () => {
             <h2 className="text-2xl font-bold text-foreground mb-4">Changes to Terms</h2>
             <p className="text-muted-foreground leading-relaxed">
               We reserve the right to modify these terms at any time. We will notify users of 
-              any material changes by posting the new terms on this page and updating the 
-              "Last updated" date.
+              any material changes by posting the new terms on this page.
             </p>
           </section>
 

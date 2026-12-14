@@ -83,6 +83,15 @@ export default function LoremIpsumPage() {
     setRegenerateKey(prev => prev + 1);
   };
 
+  // Each format starts from its own sensible count so switching modes never
+  // carries e.g. "50 words" over into 50 sentences.
+  const DEFAULT_COUNTS = { words: 50, sentences: 5, paragraphs: 3 } as const;
+  const handleFormatChange = (next: 'words' | 'sentences' | 'paragraphs') => {
+    if (next === format) return;
+    setFormat(next);
+    setCount([DEFAULT_COUNTS[next]]);
+  };
+
   const getMaxCount = () => {
     switch (format) {
       case 'words':
@@ -160,7 +169,7 @@ export default function LoremIpsumPage() {
 
                 <div className="space-y-2 min-w-0">
                   <Label className="text-xs">Output format</Label>
-                  <Select value={format} onValueChange={(value) => setFormat(value as typeof format)}>
+                  <Select value={format} onValueChange={(value) => handleFormatChange(value as typeof format)}>
                     <SelectTrigger className="h-9 w-full">
                       <SelectValue />
                     </SelectTrigger>
@@ -175,14 +184,14 @@ export default function LoremIpsumPage() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <Label className="text-xs capitalize">Number of {formatLabel}</Label>
+                  <Label className="text-xs">{`Number of ${formatLabel}`}</Label>
                   <span className="text-xs font-medium tabular-nums text-primary">{count[0]}</span>
                 </div>
                 <Slider
                   value={count}
                   onValueChange={setCount}
                   max={getMaxCount()}
-                  min={1}
+                  min={format === 'words' ? 10 : 1}
                   step={getSliderStep()}
                   className="w-full touch-none"
                 />

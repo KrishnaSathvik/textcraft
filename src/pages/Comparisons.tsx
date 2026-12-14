@@ -1,5 +1,5 @@
 import { ToolLayout } from '@/components/layouts/ToolLayout';
-import { CheckCircle, XCircle, Star, Zap, Shield, DollarSign, Users, Code2 } from 'lucide-react';
+import { CheckCircle, Zap, Shield, Users, Code2 } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
 
 /**
@@ -30,142 +30,78 @@ export const Comparisons = () => {
     }
   });
 
+  // Kept deliberately factual: what each site is known for, and what TextCraft
+  // offers. We don't publish ratings or claims about other sites' data
+  // handling that we haven't verified — check each site's own policy.
   const competitors = [
     {
       name: 'WordCounter.net',
       url: 'https://wordcounter.net',
-      description: 'Popular online word counting tool',
-      features: {
-        wordCounter: true,
-        caseConverter: false,
-        lineBreaks: false,
-        diffChecker: false,
-        loremIpsum: false
-      },
-      pros: ['Simple interface', 'Basic word counting', 'Free to use'],
-      cons: ['Requires internet', 'Data sent to servers', 'Limited features', 'No offline mode', 'Single tool only'],
-      rating: 3.0
+      focus: 'Dedicated word and character counter',
+      bestFor: 'Quick word counts with keyword-density details',
+      textcraftAdds: 'Case conversion, line-break cleanup, diffing, lorem ipsum and line sorting on the same site',
     },
     {
       name: 'TextFixer.com',
       url: 'https://textfixer.com',
-      description: 'Text processing and formatting tools',
-      features: {
-        wordCounter: true,
-        caseConverter: true,
-        lineBreaks: true,
-        diffChecker: false,
-        loremIpsum: false
-      },
-      pros: ['Multiple tools', 'Free to use', 'No registration', 'Good variety'],
-      cons: ['Data sent to servers', 'Requires internet', 'Outdated design', 'No offline mode', 'Cluttered interface'],
-      rating: 3.5
+      focus: 'Long-running collection of text formatting utilities',
+      bestFor: 'Users who already know its individual utility pages',
+      textcraftAdds: 'One consistent interface across six tools, with copy and download on each',
     },
     {
       name: 'Online-Utility.org',
       url: 'https://online-utility.org',
-      description: 'Collection of online text and utility tools',
-      features: {
-        wordCounter: true,
-        caseConverter: true,
-        lineBreaks: true,
-        diffChecker: true,
-        loremIpsum: true
-      },
-      pros: ['Many tools', 'Free to use', 'No registration', 'Comprehensive'],
-      cons: ['Data sent to servers', 'Requires internet', 'Cluttered interface', 'No offline mode', 'Outdated design'],
-      rating: 3.5
+      focus: 'Broad catalogue of text and web utilities',
+      bestFor: 'Niche one-off utilities outside everyday text cleanup',
+      textcraftAdds: 'A small, focused toolset with live results as you type',
     },
     {
       name: 'DiffChecker.com',
       url: 'https://diffchecker.com',
-      description: 'Text diff and comparison tool',
-      features: {
-        wordCounter: false,
-        caseConverter: false,
-        lineBreaks: false,
-        diffChecker: true,
-        loremIpsum: false
-      },
-      pros: ['Excellent diff features', 'Side-by-side comparison', 'Free to use'],
-      cons: ['Single tool only', 'Data sent to servers', 'Requires internet', 'No offline mode'],
-      rating: 4.0
+      focus: 'Specialist comparison tool for text and other file types',
+      bestFor: 'Heavy diffing work and comparing non-text files',
+      textcraftAdds: 'Quick in-browser text diffs alongside the other everyday text tools',
     },
     {
-      name: 'LoremIpsumGenerator.com',
-      url: 'https://loremipsumgenerator.com',
-      description: 'Lorem ipsum text generator',
-      features: {
-        wordCounter: false,
-        caseConverter: false,
-        lineBreaks: false,
-        diffChecker: false,
-        loremIpsum: true
-      },
-      pros: ['Good lorem ipsum features', 'Multiple options', 'Free to use'],
-      cons: ['Single tool only', 'Data sent to servers', 'Requires internet', 'No offline mode'],
-      rating: 3.5
-    }
+      name: 'Lipsum.com',
+      url: 'https://www.lipsum.com',
+      focus: 'Classic lorem ipsum generator and history of the text',
+      bestFor: 'Traditional Latin placeholder text',
+      textcraftAdds: 'Tech and corporate placeholder styles, exact word/sentence counts and HTML output',
+    },
   ];
-
-  const textcraftFeatures = {
-    wordCounter: true,
-    caseConverter: true,
-    lineBreaks: true,
-    diffChecker: true,
-    loremIpsum: true,
-    textSorter: true,
-  };
 
   const comparisonFeatures = [
     {
-      name: 'Privacy & Security',
-      description: 'All processing happens locally in your browser',
-      textcraft: '✅ Complete privacy',
-      competitors: '❌ Data sent to servers'
+      name: 'Text processing',
+      description: 'Where the text you paste is processed',
+      textcraft: 'Locally in your browser — never uploaded',
+      competitors: 'Varies by site — check each privacy policy',
     },
     {
-      name: 'Tool Selection',
-      description: 'Comprehensive collection of text processing tools',
-      textcraft: '✅ 6 essential tools',
-      competitors: '❌ Limited selection'
-    },
-    {
-      name: 'Performance',
-      description: 'Fast, responsive tools with modern technology',
-      textcraft: '✅ Lightning fast',
-      competitors: '❌ Varies by site'
-    },
-    {
-      name: 'User Experience',
-      description: 'Consistent, modern interface across all tools',
-      textcraft: '✅ Unified design',
-      competitors: '❌ Inconsistent UI'
+      name: 'Tool selection',
+      description: 'Everyday text tools in one place',
+      textcraft: '6 tools: counter, case, line breaks, diff, lorem ipsum, sorter',
+      competitors: 'From single-purpose sites to large catalogues',
     },
     {
       name: 'Copy & download',
       description: 'Copy results to clipboard or download processed text',
-      textcraft: '✅ Copy and download',
-      competitors: '❌ Varies by site'
+      textcraft: 'On every tool, including both diff views',
+      competitors: 'Varies by site',
     },
     {
-      name: 'Mobile Friendly',
-      description: 'Works perfectly on all devices',
-      textcraft: '✅ Fully responsive',
-      competitors: '❌ Varies by site'
+      name: 'Offline use',
+      description: 'Use the tools without a connection',
+      textcraft: 'Pages you have visited keep working offline',
+      competitors: 'Varies by site',
     },
     {
-      name: 'Offline Support',
-      description: 'Works without internet connection',
-      textcraft: '✅ Works offline',
-      competitors: '❌ Requires internet'
+      name: 'Account',
+      description: 'Sign-up required to use the tools',
+      textcraft: 'No account needed',
+      competitors: 'Varies by site',
     },
-    {
-      name: 'No Registration',
-      description: 'Use all tools without creating an account',
-      textcraft: '✅ No account needed',
-      competitors: '❌ Some require registration'
-    }
   ];
 
   return (
@@ -220,7 +156,7 @@ export const Comparisons = () => {
                   <tr>
                     <th className="text-left p-4 font-semibold text-foreground">Feature</th>
                     <th className="text-left p-4 font-semibold text-foreground">TextCraft</th>
-                    <th className="text-left p-4 font-semibold text-foreground">Competitors</th>
+                    <th className="text-left p-4 font-semibold text-foreground">Other sites</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -235,13 +171,12 @@ export const Comparisons = () => {
                       <td className="p-4">
                         <div className="flex items-center gap-2">
                           <span className="text-green-500 text-lg font-bold">✓</span>
-                          <span className="text-success font-semibold">{feature.textcraft.replace('✅ ', '')}</span>
+                          <span className="text-success font-semibold">{feature.textcraft}</span>
                         </div>
                       </td>
                       <td className="p-4">
                         <div className="flex items-center gap-2">
-                          <span className="text-red-500 text-lg font-bold">✗</span>
-                          <span className="text-muted-foreground">{feature.competitors.replace('❌ ', '')}</span>
+                          <span className="text-muted-foreground">{feature.competitors}</span>
                         </div>
                       </td>
                     </tr>
@@ -254,59 +189,24 @@ export const Comparisons = () => {
 
         {/* Competitor Analysis */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-8 text-center">Competitor Analysis</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8 text-center">Other Text Tool Sites</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {competitors.map((competitor, index) => (
-              <div key={index} className="bg-card border border-border rounded-lg p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-bold text-foreground">{competitor.name}</h3>
-                  <div className="flex items-center gap-1">
-                    <Star className="w-4 h-4 text-warning fill-current" />
-                    <span className="text-sm text-muted-foreground">{competitor.rating}/5</span>
-                  </div>
-                </div>
-                <p className="text-sm text-muted-foreground mb-4">{competitor.description}</p>
-                
+            {competitors.map((competitor) => (
+              <div key={competitor.name} className="bg-card border border-border rounded-lg p-6">
+                <h3 className="text-lg font-bold text-foreground mb-2">{competitor.name}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{competitor.focus}</p>
+
                 <div className="mb-4">
-                  <h4 className="font-semibold text-foreground mb-2">Available Tools:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {Object.entries(competitor.features).map(([tool, available]) => (
-                      <span
-                        key={tool}
-                        className={`px-2 py-1 rounded text-xs ${
-                          available
-                            ? 'bg-success/10 text-success border border-success/20'
-                            : 'bg-muted text-muted-foreground'
-                        }`}
-                      >
-                        {tool.replace(/([A-Z])/g, ' $1').trim().toUpperCase()}
-                      </span>
-                    ))}
-                  </div>
+                  <h4 className="font-semibold text-foreground mb-1 text-sm">Best for</h4>
+                  <p className="text-sm text-muted-foreground">{competitor.bestFor}</p>
                 </div>
 
                 <div className="mb-4">
-                  <h4 className="font-semibold text-foreground mb-2">Pros:</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {competitor.pros.map((pro, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <CheckCircle className="w-3 h-3 text-success" />
-                        {pro}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mb-4">
-                  <h4 className="font-semibold text-foreground mb-2">Cons:</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {competitor.cons.map((con, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <XCircle className="w-3 h-3 text-danger" />
-                        {con}
-                      </li>
-                    ))}
-                  </ul>
+                  <h4 className="font-semibold text-foreground mb-1 text-sm">What TextCraft adds</h4>
+                  <p className="text-sm text-muted-foreground flex gap-2">
+                    <CheckCircle className="w-4 h-4 text-success shrink-0 mt-0.5" />
+                    {competitor.textcraftAdds}
+                  </p>
                 </div>
 
                 <a
@@ -343,13 +243,13 @@ export const Comparisons = () => {
             <div>
               <h3 className="text-xl font-bold text-foreground mb-4">Privacy & Security</h3>
               <p className="text-muted-foreground mb-4">
-                Unlike other tools that send your data to their servers, TextCraft processes 
-                everything locally in your browser. This means your sensitive text never leaves 
+                TextCraft processes everything locally in your browser. This means your sensitive text never leaves 
                 your device, ensuring maximum privacy and security.
               </p>
               <ul className="bullet-list text-muted-foreground">
-                <li>No data collection or tracking</li>
-                <li>Works completely offline</li>
+                <li>Your text is never uploaded or stored</li>
+                <li>Only anonymous usage analytics — no ads</li>
+                <li>Visited pages keep working offline</li>
                 <li>No account creation required</li>
                 <li>Your data stays on your device</li>
               </ul>

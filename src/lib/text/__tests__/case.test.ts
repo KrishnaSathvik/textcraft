@@ -134,13 +134,35 @@ describe('Case Conversion', () => {
     })
 
     it('handles leading/trailing spaces', () => {
-      expect(toCamelCase('  hello world  ')).toBe('helloWorld ')
-      expect(toSnakeCase('  hello world  ')).toBe('_hello_world_')
+      expect(toCamelCase('  hello world  ')).toBe('helloWorld')
+      expect(toSnakeCase('  hello world  ')).toBe('hello_world')
     })
 
     it('handles unicode characters', () => {
       expect(toCamelCase('hello 世界 world')).toBe('hello世界World')
       expect(toSnakeCase('hello 世界 world')).toBe('hello_世界_world')
     })
+  })
+})
+
+describe('identifier cases strip prose punctuation', () => {
+  const prose = "The lazy dog. A Tale of Two Cities! Don't stop believing in NASA's API"
+  it('camelCase', () => {
+    expect(toCamelCase(prose)).toBe('theLazyDogATaleOfTwoCitiesDontStopBelievingInNasasApi')
+  })
+  it('snake_case and kebab-case', () => {
+    expect(toSnakeCase('Hello, world! Foo.')).toBe('hello_world_foo')
+    expect(toKebabCase('Hello, world! Foo.')).toBe('hello-world-foo')
+  })
+  it('splits identifier-style input', () => {
+    expect(toSnakeCase('hello_world-foo barBaz XMLHttpRequest')).toBe('hello_world_foo_bar_baz_xml_http_request')
+    expect(toCamelCase('hello_world-foo barBaz')).toBe('helloWorldFooBarBaz')
+  })
+})
+
+describe('capitalizeWords apostrophes', () => {
+  it("does not capitalize after an apostrophe", () => {
+    expect(capitalizeWords("baz's don't")).toBe("Baz's Don't")
+    expect(capitalizeWords('éclair über')).toBe('Éclair Über')
   })
 })

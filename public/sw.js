@@ -1,67 +1,65 @@
-// Service Worker for TextCraft — offline shell caching
+// Service Worker for TextCraft — offline support without serving stale releases.
+//
+// Strategy:
+//  - HTML / navigations and everything else: network-first, falling back to cache
+//    when offline. A new deploy is picked up on the very next load.
+//  - Fingerprinted build assets (/assets/*-<hash>.*): cache-first; their names
+//    change on every build so they can never be stale.
+// Bump CACHE_VERSION to drop every older cache on activate.
 
-const CACHE_NAME = 'textcraft-v2';
-const urlsToCache = [
-  '/',
-  '/word-counter',
-  '/case-converter',
-  '/line-breaks',
-  '/diff-checker',
-  '/lorem-ipsum',
-  '/text-sorter',
-  '/about',
-  '/privacy',
-  '/terms',
-  '/faq',
-  '/blog',
-  '/comparisons',
-  '/offline.html',
-];
+const CACHE_VERSION = 'v3';
+const CACHE_NAME = `textcraft-${CACHE_VERSION}`;
+const PRECACHE = ['/offline.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache))
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
-          }
-
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-
-          return response;
-        })
-        .catch(() => {
-          if (event.request.destination === 'document') {
-            return caches.match('/offline.html');
-          }
-          return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
-        });
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((cacheName) => cacheName !== CACHE_NAME)
-          .map((cacheName) => caches.delete(cacheName))
+    caches
+      .keys()
+      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim())
+  );
+});
+
+const putInCache = (request, response) => {
+  if (response && response.status === 200 && response.type === 'basic') {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  }
+  return response;
+};
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Immutable, content-hashed build output: cache-first.
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((res) => putInCache(request, res)))
+    );
+    return;
+  }
+
+  // Everything else (pages, sw-adjacent files, manifest…): network-first.
+  event.respondWith(
+    fetch(request)
+      .then((res) => putInCache(request, res))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === 'navigate' || request.destination === 'document') {
+            return caches.match('/offline.html');
+          }
+          return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+        })
       )
-    )
   );
 });

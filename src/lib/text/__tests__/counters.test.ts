@@ -117,3 +117,9 @@ describe('sub-minute reading time', () => {
     expect(formatDuration(5400)).toBe('1h 30m')
   })
 })
+
+describe('sentence count ignores abbreviations', () => {
+  it('does not split on Dr. / e.g.', () => {
+    expect(countStats('Dr. Smith arrived. He said hi, e.g. hello. Then left!').sentences).toBe(3)
+  })
+})

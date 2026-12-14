@@ -37,7 +37,11 @@ export const countStats = (text: string): TextStats => {
   const words = (normalized.trim().match(/\b\S+\b/g) || []).length;
   
   // Sentence count: look for sentence endings (.!?) followed by space/quotes or end of string
-  const sentences = (normalized.match(/([.!?]+[""')]*(\s|$))/g) || []).length || (words ? 1 : 0);
+  // Common abbreviations ("Dr.", "e.g.") don't end a sentence.
+  const forSentences = normalized
+    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Mt|vs|approx|Inc|Ltd|Co)\./g, (m) => m.slice(0, -1))
+    .replace(/\b(?:e\.g|i\.e|a\.m|p\.m)\./gi, (m) => m.replace(/\./g, ''));
+  const sentences = (forSentences.match(/([.!?]+[""')]*(\s|$))/g) || []).length || (words ? 1 : 0);
   
   // Paragraph count: split by double line breaks
   const paragraphs = normalized.split(/\n\s*\n/).filter(p => p.trim()).length || (words ? 1 : 0);

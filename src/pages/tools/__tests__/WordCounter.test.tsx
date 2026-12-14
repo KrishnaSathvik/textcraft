@@ -19,7 +19,7 @@ describe('WordCounter', () => {
   it('renders correctly with initial state', () => {
     render(<WordCounterPage />)
     
-    expect(screen.getByText('Word Counter')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Word Counter' })).toBeInTheDocument()
     expect(screen.getByText(/Professional word counting tool/i)).toBeInTheDocument()
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
@@ -28,7 +28,7 @@ describe('WordCounter', () => {
     render(<WordCounterPage />)
     
     // Check that the component renders without errors
-    expect(screen.getByText('Word Counter')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Word Counter' })).toBeInTheDocument()
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
 
@@ -49,7 +49,7 @@ describe('WordCounter', () => {
     // Don't type empty string, just check initial state
     expect(textarea).toHaveValue('')
     // Check that the component renders without errors
-    expect(screen.getByText('Word Counter')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Word Counter' })).toBeInTheDocument()
   })
 
   it('handles text with newlines', async () => {

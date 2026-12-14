@@ -22,3 +22,16 @@ describe('sortText', () => {
     expect(r.duplicatesRemoved).toBe(2);
   });
 });
+
+describe('blank line handling', () => {
+  const withBlank = 'b\n\na\n  \nc';
+  it.each(['alphabetical-asc', 'reverse-lines', 'length-desc', 'remove-duplicates'] as const)(
+    '%s drops blank lines and counts actual output',
+    (mode) => {
+      const r = sortText(withBlank, mode);
+      expect(r.sortedText.split('\n').every((l) => l.trim() !== '')).toBe(true);
+      expect(r.processedLineCount).toBe(r.sortedText.split('\n').length);
+      expect(r.blankLinesRemoved).toBe(2);
+    }
+  );
+});

@@ -11,44 +11,85 @@ export interface DiffResult {
   changes: number;
 }
 
-// Simple Myers diff algorithm implementation
+const splitLines = (text: string): string[] => (text === '' ? [] : text.split('\n'));
+
+/**
+ * Line diff based on the longest common subsequence of lines.
+ * - additions: lines present only in the modified text
+ * - deletions: lines present only in the original text
+ * - changes:   lines that were modified in place (a deletion paired with an addition)
+ */
 export const diffLines = (text1: string, text2: string): DiffResult => {
-  const lines1 = text1.split('\n');
-  const lines2 = text2.split('\n');
-  
+  const a = splitLines(text1);
+  const b = splitLines(text2);
+  const n = a.length;
+  const m = b.length;
+
+  // lcs[i][j] = LCS length of a[i..] and b[j..]
+  const lcs: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+    }
+  }
+
   const chunks: DiffChunk[] = [];
   let additions = 0;
   let deletions = 0;
   let changes = 0;
+  let pendingDel = 0;
+  let pendingIns = 0;
+  const flush = () => {
+    changes += Math.min(pendingDel, pendingIns);
+    pendingDel = 0;
+    pendingIns = 0;
+  };
 
-  // Simple line-by-line diff
-  const maxLines = Math.max(lines1.length, lines2.length);
-  
-  for (let i = 0; i < maxLines; i++) {
-    const line1 = lines1[i];
-    const line2 = lines2[i];
-    
-    if (line1 === undefined) {
-      chunks.push({ type: 'insert', content: line2, lineNumber: i + 1 });
+  let i = 0;
+  let j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) {
+      flush();
+      chunks.push({ type: 'equal', content: a[i], lineNumber: j + 1 });
+      i++;
+      j++;
+    } else if (j < m && (i >= n || lcs[i][j + 1] >= lcs[i + 1][j])) {
+      chunks.push({ type: 'insert', content: b[j], lineNumber: j + 1 });
       additions++;
-    } else if (line2 === undefined) {
-      chunks.push({ type: 'delete', content: line1, lineNumber: i + 1 });
-      deletions++;
-    } else if (line1 === line2) {
-      chunks.push({ type: 'equal', content: line1, lineNumber: i + 1 });
+      pendingIns++;
+      j++;
     } else {
-      chunks.push({ type: 'delete', content: line1, lineNumber: i + 1 });
-      chunks.push({ type: 'insert', content: line2, lineNumber: i + 1 });
-      changes++;
+      chunks.push({ type: 'delete', content: a[i], lineNumber: i + 1 });
+      deletions++;
+      pendingDel++;
+      i++;
     }
   }
+  flush();
 
-  return { chunks, additions, deletions, changes };
+  // Show deletions before insertions within each changed block.
+  const ordered: DiffChunk[] = [];
+  let block: DiffChunk[] = [];
+  const pushBlock = () => {
+    ordered.push(...block.filter((c) => c.type === 'delete'), ...block.filter((c) => c.type === 'insert'));
+    block = [];
+  };
+  for (const c of chunks) {
+    if (c.type === 'equal') {
+      pushBlock();
+      ordered.push(c);
+    } else {
+      block.push(c);
+    }
+  }
+  pushBlock();
+
+  return { chunks: ordered, additions, deletions, changes };
 };
 
 export const diffWords = (text1: string, text2: string): DiffResult => {
-  const words1 = text1.split(/(\s+)/);
-  const words2 = text2.split(/(\s+)/);
+  const words1 = text1 === '' ? [] : text1.split(/(\s+)/);
+  const words2 = text2 === '' ? [] : text2.split(/(\s+)/);
   
   const chunks: DiffChunk[] = [];
   let additions = 0;
@@ -81,8 +122,8 @@ export const diffWords = (text1: string, text2: string): DiffResult => {
 };
 
 export const generateUnifiedDiff = (text1: string, text2: string, filename1: string = 'original', filename2: string = 'modified'): string => {
-  const lines1 = text1.split('\n');
-  const lines2 = text2.split('\n');
+  const lines1 = splitLines(text1);
+  const lines2 = splitLines(text2);
   
   let result = `--- ${filename1}\n+++ ${filename2}\n`;
   

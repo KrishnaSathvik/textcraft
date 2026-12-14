@@ -55,5 +55,10 @@ export const cleanupText = (text: string, options: CleanupOptions): string => {
     result = smartToAsciiQuotes(result);
   }
 
-  return result.trim();
+  // Only trim the ends when a whitespace option asked for it, so an
+  // all-unticked run leaves the text byte-for-byte unchanged.
+  if (options.joinLines || options.removeExtraBlankLines || options.trimTrailingSpaces || options.removeExtraSpaces) {
+    result = result.trim();
+  }
+  return result;
 };

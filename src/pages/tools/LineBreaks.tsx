@@ -51,18 +51,20 @@ const cleanupOptionsList = [
   }
 ];
 
+// Sensible defaults so pasted text is cleaned immediately; users can untick any option.
+const DEFAULT_OPTIONS: CleanupOptions = {
+  removeExtraBlankLines: true,
+  trimTrailingSpaces: true,
+  joinLines: true,
+  smartToAsciiQuotes: false,
+  removeExtraSpaces: true,
+  normalizeLineBreaks: true,
+};
+
 export default function LineBreaksPage() {
   const [text, setText] = useState('');
   const [previousText, setPreviousText] = useState('');
-  // Sensible defaults so pasted text is cleaned immediately; users can untick any option.
-  const [options, setOptions] = useState<CleanupOptions>({
-    removeExtraBlankLines: true,
-    trimTrailingSpaces: true,
-    joinLines: true,
-    smartToAsciiQuotes: false,
-    removeExtraSpaces: true,
-    normalizeLineBreaks: true
-  });
+  const [options, setOptions] = useState<CleanupOptions>(DEFAULT_OPTIONS);
 
   useSEO({
     title: 'Line Breaks Remover - Clean & Normalize Text | TextCraft',
@@ -110,6 +112,7 @@ export default function LineBreaksPage() {
   const handleClear = () => {
     setText('');
     setPreviousText('');
+    setOptions(DEFAULT_OPTIONS);
   };
 
   const guide = TOOL_GUIDES['line-breaks'];
@@ -153,9 +156,11 @@ export default function LineBreaksPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-medium text-foreground text-sm">Cleaned Text</h3>
-              {hasChanges && (
+              {text && (
                 <span className="text-xs bg-primary/15 text-primary px-2 py-0.5 rounded">
-                  {cleanedText.length - text.length > 0 ? '+' : ''}{cleanedText.length - text.length} chars
+                  {cleanedText.length} chars
+                  {cleanedText.length !== text.length &&
+                    ` (${cleanedText.length - text.length > 0 ? '+' : '−'}${Math.abs(cleanedText.length - text.length)})`}
                 </span>
               )}
             </div>

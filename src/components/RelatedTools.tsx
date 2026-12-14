@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Wrench } from 'lucide-react';
 
 export interface RelatedToolLink {
@@ -11,7 +11,26 @@ interface RelatedToolsProps {
   blogPost?: { title: string; slug: string };
 }
 
-export const RelatedTools = ({ tools, blogPost }: RelatedToolsProps) => (
+const ALL_TOOLS: RelatedToolLink[] = [
+  { name: 'Word Counter', path: '/word-counter' },
+  { name: 'Case Converter', path: '/case-converter' },
+  { name: 'Line Breaks Remover', path: '/line-breaks' },
+  { name: 'Text Diff Checker', path: '/diff-checker' },
+  { name: 'Lorem Ipsum Generator', path: '/lorem-ipsum' },
+  { name: 'Text Sorter', path: '/text-sorter' },
+];
+
+/**
+ * Lists every other TextCraft tool. Tools passed in `tools` are shown first
+ * (most relevant), followed by the rest; the current page is excluded.
+ */
+export const RelatedTools = ({ tools, blogPost }: RelatedToolsProps) => {
+  const { pathname } = useLocation();
+  const current = pathname.replace(/\/+$/, '') || '/';
+  const ordered = [...tools, ...ALL_TOOLS].filter(
+    (t, i, arr) => t.path !== current && arr.findIndex((x) => x.path === t.path) === i
+  );
+  return (
   <section className="tool-surface p-4 sm:p-5">
     <div className="flex items-center gap-3 mb-4">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10">
@@ -23,7 +42,7 @@ export const RelatedTools = ({ tools, blogPost }: RelatedToolsProps) => (
       </div>
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {tools.map((tool) => (
+      {ordered.map((tool) => (
         <Link
           key={tool.path}
           to={tool.path}
@@ -46,3 +65,4 @@ export const RelatedTools = ({ tools, blogPost }: RelatedToolsProps) => (
     )}
   </section>
 );
+};

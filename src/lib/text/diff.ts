@@ -157,6 +157,10 @@ export const diffWords = (text1: string, text2: string): DiffResult => {
     if (last?.type === op.type) last.content += content;
     else chunks.push({ type: op.type, content });
   }
+  // A replaced word shares its place with the new one, so don't repeat the line break after it.
+  chunks.forEach((chunk, i) => {
+    if (chunk.type === 'delete' && chunks[i + 1]?.type === 'insert') chunk.content = `${chunk.content.trimEnd()} `;
+  });
   return { chunks, ...count(ops), approximate };
 };
 

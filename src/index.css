@@ -71,10 +71,30 @@
     color: hsl(var(--primary-foreground));
   }
 
-  input[type='checkbox'],
-  input[type='radio'],
+  /* Drawn here because browsers paint the unchecked parts grey. */
+  input[type='checkbox'] {
+    @apply grid appearance-none place-content-center rounded-[3px] border border-control bg-background checked:border-primary checked:bg-primary disabled:opacity-60;
+  }
+  input[type='checkbox']:checked::before {
+    content: '';
+    @apply h-2.5 w-2.5 bg-primary-foreground;
+    clip-path: polygon(14% 47%, 0 62%, 40% 100%, 100% 18%, 85% 4%, 39% 70%);
+  }
+
   input[type='range'] {
-    accent-color: hsl(var(--primary));
+    @apply cursor-pointer appearance-none bg-transparent;
+  }
+  input[type='range']::-webkit-slider-runnable-track {
+    @apply h-1 rounded-full bg-control;
+  }
+  input[type='range']::-moz-range-track {
+    @apply h-1 rounded-full bg-control;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    @apply -mt-2 h-5 w-5 appearance-none rounded-full bg-primary;
+  }
+  input[type='range']::-moz-range-thumb {
+    @apply h-5 w-5 rounded-full border-0 bg-primary;
   }
 }
 
@@ -121,6 +141,9 @@
   .guide :not(pre) > code {
     @apply rounded bg-selected px-1.5 py-0.5 font-mono text-[0.875em];
     overflow-wrap: anywhere;
+  }
+  .guide td > code {
+    @apply whitespace-nowrap;
   }
   .guide pre {
     @apply overflow-x-auto rounded-md border bg-raised p-4 font-mono text-sm leading-relaxed;

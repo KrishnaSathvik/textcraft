@@ -60,6 +60,10 @@ describe('diffWords', () => {
     expect(diffWords('one two\nthree four', 'one\ntwo three four')).toMatchObject({ additions: 0, deletions: 0 });
   });
 
+  it('does not repeat the line break after a replaced word', () => {
+    expect(formatWordDiffAsText(diffWords('ends here.\nnext', 'ends there.\nnext'))).toBe('ends [-here.-] {+there.+}\nnext');
+  });
+
   it('formats as an inline word diff', () => {
     expect(formatWordDiffAsText(diffWords('within 30 days', 'within 45 days'))).toBe('within [-30-] {+45+} days');
   });

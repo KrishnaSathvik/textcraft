@@ -124,12 +124,12 @@ export function sortText(
 }
 
 export const sortOptions: { value: SortOption; label: string }[] = [
-  { value: 'alphabetical-asc', label: 'Alphabetical (A-Z)' },
-  { value: 'alphabetical-desc', label: 'Alphabetical (Z-A)' },
-  { value: 'length-asc', label: 'Length (Shortest First)' },
-  { value: 'length-desc', label: 'Length (Longest First)' },
-  { value: 'numbers-asc', label: 'Numbers (Ascending)' },
-  { value: 'numbers-desc', label: 'Numbers (Descending)' },
-  { value: 'reverse-lines', label: 'Reverse Lines' },
-  { value: 'remove-duplicates', label: 'Remove Duplicates' },
+  { value: 'alphabetical-asc', label: 'A to Z' },
+  { value: 'alphabetical-desc', label: 'Z to A' },
+  { value: 'length-asc', label: 'Shortest first' },
+  { value: 'length-desc', label: 'Longest first' },
+  { value: 'numbers-asc', label: 'Numbers up' },
+  { value: 'numbers-desc', label: 'Numbers down' },
+  { value: 'reverse-lines', label: 'Reverse lines' },
+  { value: 'remove-duplicates', label: 'Only remove duplicates' },
 ];

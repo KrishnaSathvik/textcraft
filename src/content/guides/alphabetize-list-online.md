@@ -7,7 +7,7 @@ date: 2026-06-24
 updated: 2026-12-25
 related: sort-bullet-lists-for-blog-posts, remove-extra-line-breaks-from-pdf-word-email
 ---
-Put one item on each line, paste the list into the [Text Sorter](/text-sorter) and keep "Alphabetical (A-Z)" selected. The sorted list appears next to it. Tick "Also remove duplicate lines" if the list may contain repeats.
+Put one item on each line, paste the list into the [Text Sorter](/text-sorter) and keep "A to Z" selected. The sorted list appears next to it. Tick "Also remove duplicate lines" if the list may contain repeats.
 
 ## Example: a list of names
 
@@ -77,7 +77,7 @@ Only exact copies are removed. "Apple" and "apple" are both kept, and so is "app
 ## Why a line ends up in the wrong place
 
 - **It starts with a space.** Spaces sort before letters, so an indented line moves to the top.
-- **It starts with a number.** In an alphabetical sort, 10 comes before 2, because the first characters are compared first. Use "Numbers (Ascending)" for a numbered list.
+- **It starts with a number.** In an alphabetical sort, 10 comes before 2, because the first characters are compared first. Use "Numbers up" for a numbered list.
 - **It starts with "The" or "A".** Libraries skip these words when they file titles. The sorter doesn't, so write "Hobbit, The" if you need that order.
 - **It starts with a bullet.** `- pear` and `* apple` are compared by their bullets first. Remove the bullets before sorting.
 
@@ -87,7 +87,7 @@ Capital letters aren't a problem. The sorter places "apple" and "Apple" next to 
 
 ### Can I sort from Z to A?
 
-Yes. Choose "Alphabetical (Z-A)". "Reverse Lines" is something else: it flips the list as it stands and doesn't sort it.
+Yes. Choose "Z to A". "Reverse lines" is something else: it flips the list as it stands and doesn't sort it.
 
 ### What happens to blank lines?
 

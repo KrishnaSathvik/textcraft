@@ -7,7 +7,7 @@ date: 2026-06-24
 updated: 2026-12-25
 related: alphabetize-list-online, fix-broken-line-breaks-newsletter-paste
 ---
-Paste the list into the [Text Sorter](/text-sorter) with one item on each line, choose "Alphabetical (A-Z)", tick "Also remove duplicate lines" and copy the result back. Your editor adds the bullets again when you turn the lines into a list.
+Paste the list into the [Text Sorter](/text-sorter) with one item on each line, choose "A to Z", tick "Also remove duplicate lines" and copy the result back. Your editor adds the bullets again when you turn the lines into a list.
 
 ## Decide whether the order matters
 

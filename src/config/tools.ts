@@ -73,7 +73,7 @@ export const TOOLS: ToolConfig[] = [
       {
         question: 'How do I sort a list alphabetically?',
         answer:
-          'Put one item on each line, paste the list on the left and keep “Alphabetical (A-Z)” selected. The sorted list appears on the right as you type.',
+          'Put one item on each line, paste the list on the left and keep “A to Z” selected. The sorted list appears on the right as you type.',
       },
       {
         question: 'Can I sort a column from Excel or Google Sheets?',
@@ -244,7 +244,7 @@ export const TOOLS: ToolConfig[] = [
         },
         {
           term: 'Word diff',
-          text: 'Compares word by word and ignores where the lines wrap. Use it for prose, where a paragraph may be one very long line and you want to see the exact words that moved.',
+          text: 'Compares word by word and ignores where the lines wrap. Use it for prose, where a paragraph may be one very long line and you want to see the exact words that changed.',
         },
         {
           term: 'Similarity',

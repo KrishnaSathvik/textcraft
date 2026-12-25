@@ -34,7 +34,7 @@ describe('Text Sorter', () => {
     expect(box('Sorted')).toHaveValue('apple\npear\npear')
     await user.click(screen.getByLabelText('Also remove duplicate lines'))
     expect(box('Sorted')).toHaveValue('apple\npear')
-    await user.click(screen.getByLabelText('Alphabetical (Z-A)'))
+    await user.click(screen.getByLabelText('Z to A'))
     expect(box('Sorted')).toHaveValue('pear\napple')
   })
 })

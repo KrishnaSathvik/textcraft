@@ -10,7 +10,7 @@ const CELL =
 
 const CellHeading = ({ children }: { children: ReactNode }) => (
   <span className="flex items-baseline justify-between gap-3">
-    <span className="text-lg font-semibold tracking-tight">{children}</span>
+    <span className="text-balance text-lg font-semibold tracking-tight">{children}</span>
     <span aria-hidden="true" className="text-primary group-hover:text-primary-foreground group-focus-visible:text-primary-foreground">
       →
     </span>

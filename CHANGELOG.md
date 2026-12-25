@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Line Breaks Remover: paragraphs are kept when joining lines, smart quotes are converted, all blank lines can be removed.
 - Text Diff Checker: the word diff marks only the words that changed, and long texts no longer exhaust memory.
 - Word Counter: counts words in every alphabet.
-- Replaced Google Analytics, which never recorded a visit, with Vercel Web Analytics.
+- Removed Google Analytics, which never recorded a visit. The site has no visit tracking.
 
 ### Added
 - Comprehensive GitHub README with badges and documentation

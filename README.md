@@ -48,14 +48,10 @@ Because of this, the first render must not depend on the browser. Read `localSto
 ### Add a guide
 
 1. Create `src/content/guides/my-guide.md` with the same header lines as the others.
-2. Add it to `guides` of its tool in `src/config/tools.ts`.
+2. Add it to `guides` of its tool in `src/config/tools.ts`. The four guides on the home page are `HOME_GUIDES` in the same file.
 3. Run `npm run test:run`. The tests check that links, titles and descriptions are in order.
 
 When you change a guide, set its `updated` date. For the home and tool pages, change `PAGES_UPDATED` in `src/config/site.ts`.
-
-## Visitor numbers
-
-Page views are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics), which doesn't use cookies. It has to be switched on once in the Vercel project, under Analytics.
 
 ## Contact
 

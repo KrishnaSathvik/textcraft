@@ -34,19 +34,9 @@ export default function HomePage() {
       <ul className={`mt-6 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3 ${GRID}`}>
         {TOOLS.map((tool) => (
           <li key={tool.slug} className="flex">
-            <Link to={tool.path} className={`lg:min-h-52 ${CELL}`}>
+            <Link to={tool.path} className={CELL}>
               <CellHeading>{tool.name}</CellHeading>
               <CellText>{tool.summary}</CellText>
-              <span
-                aria-hidden="true"
-                className="mt-auto hidden items-center gap-3 pt-5 font-mono text-[0.8125rem] leading-relaxed sm:flex"
-              >
-                <span className="whitespace-pre text-muted group-hover:text-primary-foreground group-focus-visible:text-primary-foreground">
-                  {tool.sample.input.join('\n')}
-                </span>
-                <span className="text-primary group-hover:text-primary-foreground group-focus-visible:text-primary-foreground">→</span>
-                <span className="whitespace-pre-line">{tool.sample.output.join('\n')}</span>
-              </span>
             </Link>
           </li>
         ))}

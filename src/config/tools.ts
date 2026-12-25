@@ -18,8 +18,6 @@ export interface ToolConfig {
   slug: string;
   path: string;
   name: string;
-  /** Before / after sample shown on the home page tile. */
-  sample: { input: string[]; output: string[] };
   /** One line under the name on the home page and the H1 on the tool page. */
   summary: string;
   seoTitle: string;
@@ -35,7 +33,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'text-sorter',
     path: '/text-sorter',
     name: 'Text Sorter',
-    sample: { input: ['pear', 'apple', 'pear'], output: ['apple', 'pear'] },
     summary: 'Sort lines A to Z, by length or by number, and remove duplicate lines.',
     seoTitle: 'Text Sorter: Sort Lines Alphabetically and Remove Duplicates',
     seoDescription:
@@ -100,7 +97,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'case-converter',
     path: '/case-converter',
     name: 'Case Converter',
-    sample: { input: ['user profile id'], output: ['userProfileId'] },
     summary: 'Convert text to camelCase, PascalCase, snake_case, kebab-case, Title Case and more.',
     seoTitle: 'Case Converter: camelCase, snake_case, kebab-case, Title Case',
     seoDescription:
@@ -165,7 +161,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'line-breaks',
     path: '/line-breaks',
     name: 'Line Breaks Remover',
-    sample: { input: ['steady', 'growth in', 'all regions'], output: ['steady growth in all regions'] },
     summary: 'Remove line breaks and stray spaces from text copied out of PDFs, emails and Word.',
     seoTitle: 'Remove Line Breaks From Text Online (PDF, Email, Word)',
     seoDescription:
@@ -230,7 +225,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'diff-checker',
     path: '/diff-checker',
     name: 'Text Diff Checker',
-    sample: { input: ['within 30 days'], output: ['within 45 days'] },
     summary: 'Compare two pieces of text and see what was added, removed or changed.',
     seoTitle: 'Text Diff Checker: Compare Two Texts Online',
     seoDescription:
@@ -291,7 +285,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'word-counter',
     path: '/word-counter',
     name: 'Word Counter',
-    sample: { input: ['Ship it on Friday.'], output: ['4 words', '18 characters'] },
     summary: 'Count words, characters, sentences and lines, with reading and speaking time.',
     seoTitle: 'Word Counter: Words, Characters and Reading Time',
     seoDescription:
@@ -350,7 +343,6 @@ export const TOOLS: ToolConfig[] = [
     slug: 'lorem-ipsum',
     path: '/lorem-ipsum',
     name: 'Lorem Ipsum Generator',
-    sample: { input: ['1 sentence'], output: ['Lorem ipsum dolor sit amet…'] },
     summary: 'Generate placeholder text by words, sentences or paragraphs, as plain text or HTML.',
     seoTitle: 'Lorem Ipsum Generator: Words, Sentences, Paragraphs or HTML',
     seoDescription:

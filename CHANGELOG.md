@@ -12,10 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New design in black, white and blue, in dark and light. All six tools are on the home page.
 - Removed About, Privacy, Terms, FAQ and Compare, with redirects to the home page.
 - 17 guides became 13. Four short ones were merged into two others, with redirects.
-- Case Converter: added PascalCase and CONSTANT_CASE. Sentence case now starts every line with a capital.
-- Line Breaks Remover: paragraphs are kept when joining lines, smart quotes are converted, all blank lines can be removed.
+- Case Converter: added PascalCase and CONSTANT_CASE. Sentence case now starts every line with a capital. Accents and vowel signs stored as separate characters are kept.
+- Line Breaks Remover: paragraphs are kept when joining lines, smart quotes are converted, all blank lines can be removed, and the first line keeps its indentation. The "Normalize line breaks" option is gone, because browsers already do that on paste.
 - Text Diff Checker: the word diff marks only the words that changed, and long texts no longer exhaust memory.
 - Word Counter: counts words in every alphabet.
+- All 13 guides were checked against sources and the tools, and corrected.
 - Removed Google Analytics, which never recorded a visit. The site has no visit tracking.
 
 ### Added

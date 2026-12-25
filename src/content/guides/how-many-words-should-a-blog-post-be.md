@@ -7,7 +7,7 @@ date: 2026-06-24
 updated: 2026-12-25
 related: reading-time-speaking-time-word-count, word-counting-beyond-simple
 ---
-Most blog posts end up between 800 and 2,000 words. A short update can do its job in 400, and a full tutorial may need 2,500. There is no length that search engines reward, so let the question you're answering set the size. The [Word Counter](/word-counter) shows the count and the reading time while you edit.
+A typical blog post is between 800 and 2,000 words long. In a [2026 survey of about 1,000 content marketers](https://www.orbitmedia.com/blog/blogging-statistics/), the average was 1,312. A short update can do its job in 400, and a full tutorial may need 2,500. There is no length that search engines reward, so let the question you're answering set the size. The [Word Counter](/word-counter) shows the count and the reading time while you edit.
 
 ## Typical lengths
 
@@ -24,7 +24,7 @@ These are planning figures, not rules.
 
 ## Does Google prefer long posts?
 
-No. Google's own advice on helpful content says that it has no preferred word count, and warns against writing to a number because you heard it has one.
+No. [Google's own advice on helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) says that it has no preferred word count, and warns against writing to a number because you heard it has one.
 
 Long pages often do rank well, and that is where the myth comes from. A long page tends to cover more of the related questions and to collect more links. The length is a side effect. Adding 800 words of filler to a short page gives you none of that.
 

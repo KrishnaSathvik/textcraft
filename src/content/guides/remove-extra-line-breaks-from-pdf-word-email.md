@@ -1,13 +1,13 @@
 ---
 title: Remove line breaks from PDF, Word and email text
 seoTitle: How to Remove Line Breaks From PDF, Word and Email Text
-description: Why text copied from a PDF or email breaks in the middle of sentences, and how to turn it back into normal paragraphs, including in Word and VS Code.
+description: Why text copied from a PDF or email breaks in the middle of sentences, and how to turn it back into normal paragraphs, including inside Word and in JavaScript.
 tool: line-breaks
 date: 2026-06-24
 updated: 2026-12-25
 related: fix-broken-line-breaks-newsletter-paste, line-break-handling
 ---
-Paste the text into the [Line Breaks Remover](/line-breaks). With the options it starts with, broken lines are joined into paragraphs and blank lines between paragraphs are kept. Copy the result from the box on the right.
+Paste the text into the [Line Breaks Remover](/line-breaks). With the options it starts with, broken lines are joined into paragraphs and blank lines between paragraphs are kept. Copy the result from the Cleaned box. If everything turns into one block, see the part about PDFs below.
 
 ## Before and after
 
@@ -38,7 +38,7 @@ If the whole text turns into one block, the PDF had no blank lines between its p
 
 Three things need a look afterwards:
 
-- **Hyphens at line ends.** "infor-" and "mation" become "infor- mation". Search for a hyphen followed by a space. Some of those hyphens are real, as in "short- and long-term", so go through them one by one.
+- **Hyphens at line ends.** "infor-" and "mation" become "infor- mation". Search for a hyphen followed by a space. Go through them one by one, because some hyphens are real. In "long- term" delete only the space, and leave "short- and long-term" as it is.
 - **Page numbers and headers.** They end up in the middle of a sentence at every page change.
 - **Two columns.** Some PDF readers copy straight across both columns, which mixes two texts. Select one column at a time.
 
@@ -50,12 +50,18 @@ Remove the `>` marks before you join, or they end up inside the sentences. In VS
 
 ## Text from Word
 
-Word uses two kinds of breaks. Enter starts a new paragraph, and Shift+Enter starts a new line within the same paragraph. You can deal with both inside Word:
+Word uses two kinds of breaks. Enter starts a new paragraph, and Shift+Enter starts a new line within the same paragraph. Click the ¶ button on the Home tab to see which ones you have.
 
-1. Press Ctrl+H to open Find and Replace.
-2. Search for `^p^p` and replace it with a marker such as `@@@`. This protects the real paragraph ends.
-3. Search for `^p` and replace it with a space. Do the same for `^l`, which is the Shift+Enter break.
-4. Search for `@@@` and replace it with `^p`.
+**If only Shift+Enter breaks are in the way,** press Ctrl+H, search for `^l`, replace it with a space and choose Replace All.
+
+**If every line ends with a ¶ and an empty line separates the paragraphs,** do this:
+
+1. Press Ctrl+H to open Find and Replace. Use Replace All in each step.
+2. Replace `^p^p` with a marker such as `@@@`. This protects the real paragraph ends.
+3. Replace `^p` with a space.
+4. Replace `@@@` with `^p`.
+
+Don't use these four steps on a document without empty lines between its paragraphs. Every paragraph would be joined into one.
 
 ## Doing it in code
 
@@ -72,7 +78,7 @@ const joinParagraphs = (text) =>
 
 ## When not to join lines
 
-Joining is for ordinary sentences. Don't use it on lists, poems, addresses, tables or code, where each line stands on its own. For those, untick "Join lines" and keep "Remove extra blank lines" and "Trim trailing spaces".
+Joining is for ordinary sentences. Don't use it on lists, poems, addresses, tables or code, where each line stands on its own. For those, untick "Join lines" and keep "Remove extra blank lines" and "Trim trailing spaces". For code, tables and indented poems, untick "Collapse repeated spaces" too, or the indentation is lost.
 
 ## Common questions
 

@@ -7,7 +7,7 @@ date: 2025-09-05
 updated: 2026-12-25
 related: remove-extra-line-breaks-from-pdf-word-email, text-diff-algorithms
 ---
-When two texts look the same but a program says they differ, the cause is almost always a character you can't see. The usual ones are Windows line endings, a byte order mark, a non-breaking space or a file read with the wrong encoding. The [Line Breaks Remover](/line-breaks) fixes line endings and stray spaces in pasted text. The rest of this guide is for files and code.
+When two texts look the same but a program says they differ, the cause is almost always a character you can't see. The usual ones are Windows line endings, a byte order mark, a non-breaking space or a file read with the wrong encoding. The [Line Breaks Remover](/line-breaks) cleans up stray and non-breaking spaces in pasted text. Line endings and BOMs live in files, so this guide shows how to find and fix them there.
 
 ## Line endings
 
@@ -22,11 +22,26 @@ The names come from typewriters and teleprinters. "Carriage return" moved to the
 ### Symptoms
 
 - A diff marks every line in a file as changed.
-- A shell script fails with `bad interpreter: /bin/bash^M`. The `^M` is the leftover CR.
+- A shell script fails with `/bin/bash^M: bad interpreter`, or in newer versions of Bash with `cannot execute: required file not found`. The `^M` is the leftover CR.
 - The last column of a CSV file never matches, because its value ends in `\r`.
 - `"yes\r" === "yes"` is false, although both print the same.
 
-### Find out what a text uses
+### Check and fix one file
+
+On macOS and Linux, `file` tells you what a file uses, and `tr` writes a copy without the CRs:
+
+```bash
+file script.sh                       # ... with CRLF line terminators
+tr -d '\r' < script.sh > fixed.sh
+```
+
+The new file isn't executable yet. For a script, run `chmod +x fixed.sh` as well.
+
+In a Git repository, `git ls-files --eol` lists the line endings of every file that Git tracks.
+
+A text box on a web page can't show you this. Browsers turn every line ending into LF when you paste, so the CRLF is gone before the tool sees it.
+
+### Find out what a text uses in JavaScript
 
 ```javascript
 function lineEndings(text) {
@@ -57,11 +72,11 @@ Add a `.gitattributes` file so that the setting belongs to the project and not t
 *.bat text eol=crlf
 ```
 
-`text=auto` stores text files with LF in the repository. For files that were already committed, run `git add --renormalize .` once and commit the result.
+`text=auto` stores text files with LF in the repository. For files that were already committed, run `git add .gitattributes` and `git add --renormalize .` once, then commit. Files in your folder keep their old endings until Git writes them again. To refresh one, delete it and run `git checkout -- script.sh`.
 
 ## The byte order mark
 
-Some Windows programs put an invisible character, U+FEFF, at the start of a UTF-8 file. It is called a byte order mark, or BOM. It breaks things in confusing ways: `JSON.parse` fails at position 0, or the first CSV column seems to be missing because its name starts with an extra character.
+Some Windows programs put an invisible character, U+FEFF, at the start of a UTF-8 file. It is called a byte order mark, or BOM. It breaks things in confusing ways: `JSON.parse` fails on the very first character, or the first CSV column seems to be missing because its name starts with an extra character.
 
 ```javascript
 const stripBom = (text) => (text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
@@ -79,11 +94,11 @@ Text copied from web pages, Word and PDFs often contains characters that look li
 | Zero-width space | U+200B | Web pages, chat apps |
 | Soft hyphen | U+00AD | Books and PDFs |
 
-JavaScript's `\s` matches the non-breaking space but not the other two. This makes them all visible:
+JavaScript's `\s` matches the non-breaking space but not the other two. This makes them and a few relatives visible:
 
 ```javascript
 const reveal = (text) =>
-  text.replace(/[\u00a0\u00ad\u200b-\u200d\u2060\ufeff]/g, (c) =>
+  text.replace(/[\u00a0\u00ad\u200b-\u200f\u202f\u2060\ufeff]/g, (c) =>
     '[U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0') + ']'
   );
 ```
@@ -99,7 +114,7 @@ The fix is to read the file again with the right encoding, not to search and rep
 - Put `<meta charset="utf-8">` at the top of the `<head>` in HTML.
 - Send `Content-Type: text/html; charset=utf-8` from the server.
 - Name the encoding when you read a file, for example `fs.readFileSync(path, 'utf8')`.
-- In MySQL, use `utf8mb4`. The older `utf8` can't store emoji.
+- In MySQL, use `utf8mb4`. The older `utf8`, now called `utf8mb3`, can't store emoji.
 
 A `�` is different. It means the original byte is already gone, so you need the source file again.
 
@@ -131,4 +146,4 @@ Only the invisible characters at the end of each line. The words stay the same, 
 
 ### How do I see these characters in my editor?
 
-VS Code shows LF or CRLF in the status bar, and clicking it converts the file. It also highlights unusual invisible characters by default.
+VS Code shows LF or CRLF in the status bar. Click it, pick the other one and save to convert the file. It also highlights unusual invisible characters by default, except in plain text and Markdown files.

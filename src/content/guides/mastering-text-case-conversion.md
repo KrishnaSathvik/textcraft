@@ -17,7 +17,7 @@ Programming languages don't allow spaces in names, so developers join the words 
 | PascalCase | `UserProfileId` | Classes, TypeScript types, React components, C# methods |
 | snake_case | `user_profile_id` | Python functions and variables, SQL columns, Rust functions |
 | CONSTANT_CASE | `USER_PROFILE_ID` | Constants and environment variables |
-| kebab-case | `user-profile-id` | URLs, CSS classes, HTML attributes, npm package names |
+| kebab-case | `user-profile-id` | URLs, CSS classes, HTML `data-` attributes, npm package names |
 
 Two more are for people rather than compilers. Title Case (`User Profile Id`) is for headlines, and Sentence case (`User profile id`) is for buttons and body headings. There is a separate guide to [title case vs sentence case](/blog/title-case-vs-sentence-case-headlines).
 
@@ -73,12 +73,26 @@ toCamel('order_line_items');  // orderLineItems
 
 The second `replace` matters. Without it, `parseHTTPResponse` becomes `parse_httpresponse`, because nothing marks where the acronym ends and the next word begins.
 
-This version handles plain English letters. For names with accents or other alphabets, replace `[a-z]` and `[A-Z]` with `\p{Ll}` and `\p{Lu}` and add the `u` flag to each pattern.
+This version handles plain English letters. For names with accents or other alphabets, use wider patterns. `\p{L}` is any letter, and `\p{M}` covers accents that are stored as separate characters:
+
+```javascript
+const splitWords = (name) =>
+  name
+    .normalize('NFC')
+    .replace(/([\p{Ll}\p{M}\p{N}])(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
+    .filter(Boolean)
+    .map((word) => word.toLowerCase());
+
+splitWords('naïveUser').join('_'); // naïve_user
+```
 
 ## Things that go wrong
 
 - **Acronyms don't survive a round trip.** `userID` becomes `user_id`, and `user_id` becomes `userId`. If your team writes `userID`, those names need a second look.
-- **Digits are ambiguous.** Is `address2` one word or two? Most converters, including this one, keep it together as `address2`.
+- **Plural acronyms split in the wrong place.** `userIDs` becomes `user_i_ds`, because the small `s` looks like the start of a word.
+- **Digits are ambiguous.** Is `address2` one word or two? This converter keeps it together as `address2`. Some libraries, such as lodash, split it into `address_2`.
 - **Two names can turn into one.** `userId` and `user_id` in the same file both become `user_id`. Check for duplicates after a bulk rename.
 - **Leading underscores are lost.** `_privateField` becomes `privateField`, because the underscore counts as a separator.
 - **Case rules depend on the language.** In Turkish the capital of `i` is `İ`. JavaScript's `toUpperCase()` ignores this, and `toLocaleUpperCase('tr')` respects it.
@@ -91,7 +105,7 @@ The same tool repairs ordinary writing. `TEAM OFFSITE AGENDA FOR MARCH` becomes 
 
 ### Which case should I use for JSON keys?
 
-There is no rule in the JSON standard. camelCase is the most common choice for APIs used from JavaScript, and snake_case is common when the back end is Python or Ruby. Being consistent within one API matters more than which one you pick.
+There is no rule in the JSON standard. camelCase is a common choice for APIs used from JavaScript, and snake_case when the back end is Python or Ruby. Being consistent within one API matters more than which one you pick.
 
 ### Which case is best for URLs?
 

@@ -177,6 +177,11 @@ describe('developer cases', () => {
   it('converts each line on its own', () => {
     expect(transformCase('user_id\ncreated_at', 'pascal')).toBe('UserId\nCreatedAt')
   })
+
+  it('keeps accents and vowel signs that are separate characters', () => {
+    expect(transformCase('nai\u0308veUser', 'snake')).toBe('naïve_user'.normalize('NFC'))
+    expect(transformCase('नमस्तेUser', 'snake')).toBe('नमस्ते_user')
+  })
 })
 
 describe('sentence case', () => {

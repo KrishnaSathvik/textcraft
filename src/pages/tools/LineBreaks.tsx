@@ -19,7 +19,6 @@ const OPTIONS: { key: keyof CleanupOptions; label: string }[] = [
   { key: 'removeExtraSpaces', label: 'Collapse repeated spaces' },
   { key: 'trimTrailingSpaces', label: 'Trim trailing spaces' },
   { key: 'smartToAsciiQuotes', label: 'Convert smart quotes' },
-  { key: 'normalizeLineBreaks', label: 'Normalize line breaks' },
 ];
 
 // Fixes text pasted from a PDF straight away.
@@ -31,7 +30,6 @@ const DEFAULTS: CleanupOptions = {
   removeExtraSpaces: true,
   trimTrailingSpaces: true,
   smartToAsciiQuotes: false,
-  normalizeLineBreaks: true,
 };
 
 const countLines = (text: string) => (text ? text.split('\n').length : 0);

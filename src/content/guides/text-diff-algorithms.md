@@ -1,13 +1,13 @@
 ---
 title: "How diff algorithms work: LCS and Myers"
-seoTitle: "How Diff Algorithms Work: LCS and Myers, With Code"
+seoTitle: "How Diff Algorithms Work: LCS in JavaScript and Myers in Git"
 description: How a diff finds the smallest set of changes between two texts, with a working longest common subsequence example in JavaScript and what Git does instead.
 tool: diff-checker
 date: 2025-09-05
 updated: 2026-12-25
 related: compare-two-text-versions-online, line-break-handling
 ---
-A diff looks for the longest run of lines that both texts have in common, in the same order. Whatever is left over was either deleted from the first text or added to the second. You can see this in the [Text Diff Checker](/diff-checker), which uses the method explained below.
+A diff looks for the largest set of lines that both texts have in common, in the same order. The lines don't have to be next to each other. Whatever is left over was either deleted from the first text or added to the second. You can see this in the [Text Diff Checker](/diff-checker), which uses the method explained below.
 
 ## Why comparing line 1 with line 1 fails
 
@@ -74,15 +74,17 @@ For the fruit example it prints `+ apricot` followed by three unchanged lines.
 
 The table has one cell for every pair of lines. Two files of 1,000 lines need a million cells, which is instant. Two files of 50,000 lines need 2.5 billion, which will exhaust a browser tab.
 
-The usual first fix is cheap. Skip the lines that match at the start and the end of both texts before building the table. Most edits touch a small part of a file, so this often removes nearly all of the work.
+The usual first fix is cheap. Skip the lines that match at the start and the end of both texts before building the table. Most edits touch a small part of a file, so this often removes nearly all of the work. The Text Diff Checker does the same. If the part that is left is still too large, it stops matching and shows that part as one replaced block.
 
 ## What Git does
 
-Git's default is the algorithm that Eugene Myers published in 1986 in "An O(ND) Difference Algorithm and Its Variations". It finds an equally short set of changes, but the work grows with the number of differences and not with the product of the file sizes. Two nearly identical large files are therefore quick to compare.
+Git's default is the algorithm that Eugene Myers published in 1986 in "An O(ND) Difference Algorithm and Its Variations". Picture the two texts as the sides of a grid. A deletion is a step in one direction, an addition is a step in the other, and two matching lines are a free diagonal move. Myers looks for the path from one corner to the other with the fewest steps. It tries every path with no steps, then with one, then with two, and remembers only how far each one got.
+
+The basic version finds an equally short set of changes, but the work grows with the number of differences and not with the product of the file sizes. Two nearly identical large files are therefore quick to compare. Git also takes shortcuts on very different files, so its result is not always the shortest possible.
 
 Git also offers alternatives that aim for output that reads better:
 
-- `git diff --patience` anchors on lines that appear exactly once in both files. This avoids matching up unrelated braces and blank lines.
+- `git diff --patience` anchors on lines that appear exactly once in both files. This helps to avoid matching up unrelated braces and blank lines.
 - `git diff --histogram` extends that idea to lines that appear only a few times.
 - `git diff --minimal` spends extra time to make the diff as small as possible.
 
@@ -102,7 +104,7 @@ The algorithm doesn't care what the items are. Split on line breaks and you have
 
 - **Moves.** A paragraph that moved shows up as one deletion and one addition. The LCS has to keep the order, so it can't match both.
 - **Meaning.** Changing "may" to "must" is one word to a diff, however much it matters.
-- **Invisible differences.** A trailing space, a tab or a Windows line ending makes a line different while it looks the same. Normalize the text first, as described in [LF, CRLF, BOMs and other invisible characters](/blog/line-break-handling).
+- **Invisible differences.** A trailing space, a tab or a Windows line ending makes a line different while it looks the same. Clean both texts the same way first. [LF, CRLF, BOMs and other invisible characters](/blog/line-break-handling) shows how to find the hidden ones.
 - **Lookalike letters.** `é` can be stored as one character or as `e` plus an accent. Call `text.normalize('NFC')` on both sides to treat them as equal.
 
 ## Common questions

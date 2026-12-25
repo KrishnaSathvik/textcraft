@@ -27,11 +27,11 @@ export const capitalizeWords = (text: string): string =>
  * boundaries become word breaks.
  */
 const identifierWords = (line: string): string[] =>
-  (line.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? [])
+  (line.normalize('NFC').match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu) ?? [])
     // Split case boundaries before dropping apostrophes so "NASA's" stays one word.
     .flatMap((w) =>
       w
-        .replace(/(\p{Ll}|\p{N})(\p{Lu})/gu, '$1 $2')
+        .replace(/([\p{Ll}\p{M}\p{N}])(\p{Lu})/gu, '$1 $2')
         .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
         .replace(/['’]/g, '')
         .split(' ')

@@ -20,7 +20,7 @@ Title case capitalizes the main words: "How to Write Better Headlines". Sentence
 
 ## Which words stay lowercase in title case
 
-Style guides agree on the basics. Capitalize the first word, and capitalize nouns, verbs, adjectives and adverbs. Keep "a", "an", "the" and short words such as "and" and "of" in lowercase unless they come first. They disagree on the details:
+Style guides agree on the basics. Capitalize the first word, and capitalize nouns, pronouns, verbs, adjectives and adverbs. Keep "a", "an", "the" and short words such as "and" and "of" in lowercase unless they come first. AP and Chicago also capitalize the last word. They disagree on prepositions:
 
 | Style | Prepositions such as "with" and "about" |
 |-------|------------------------------------------|
@@ -28,19 +28,21 @@ Style guides agree on the basics. Capitalize the first word, and capitalize noun
 | APA | Lowercase up to three letters, capitals from four |
 | Chicago, 18th edition | Lowercase up to four letters, capitals from five |
 
-Verbs are the most common mistake. "Is", "Are" and "Be" are short, but they are verbs, so they get a capital: "What Is Title Case?"
+These rules are for titles. APA uses them for headings as well. AP's own headlines are in sentence case.
+
+Verbs are easy to get wrong. "Is", "Are" and "Be" are short, but they are verbs, so they get a capital: "What Is Title Case?"
 
 The Case Converter capitalizes every word, small ones included. Lower those by hand if you follow one of these guides.
 
 ## What to use where
 
-**Article titles.** Both are fine. Choose one for the whole site. Newspapers in the United States often use title case, and many online publications have moved to sentence case.
+**Article titles.** Both are fine. Choose one for the whole site. The New York Times and The Wall Street Journal use title case. The Associated Press, The Washington Post and many online publications use sentence case.
 
 **Buttons and menus.** Use sentence case: "Save changes", "Account settings". Google's Material Design and Microsoft's writing guide both ask for it. Apple is the exception and uses title case for buttons and menu items in its guidelines, so follow that in an iPhone or Mac app.
 
-**Form labels and error messages.** Use sentence case. They are short sentences, and capitals in the middle slow people down.
+**Form labels and error messages.** Use sentence case. They are short sentences, so write them like sentences.
 
-**Email subject lines.** Use sentence case for a message from a person. Title case makes it look like a newsletter.
+**Email subject lines.** Use sentence case for a message from a person. Title case can make it look like a newsletter.
 
 **Section headings.** Sentence case is easier to keep consistent, because nobody has to decide about "with" and "from".
 
@@ -65,7 +67,7 @@ Team offsite agenda
 
 Read the result once. "NASA" becomes "Nasa", and in sentence case "march" and "london" lose their capitals, because the converter can't tell which words are names. If your text has normal capitals already and you only want to raise the first letters, choose Capitalize Words, which leaves NASA alone.
 
-For a heading that is meant to appear in capitals, write it normally and let CSS do it with `text-transform: uppercase`. The text stays readable when somebody copies it.
+For a heading that is meant to appear in capitals, write it normally and let CSS do it with `text-transform: uppercase`. The page keeps the normal spelling underneath, and Chrome and Firefox copy it that way. Safari copies the capitals.
 
 ## Mistakes to look for
 
@@ -82,7 +84,7 @@ Neither. Search engines don't rank a title by its capitals. Choose the one that 
 
 ### Do I capitalize after a colon?
 
-In title case, yes. In sentence case, it depends on the guide: AP capitalizes the first word if a full sentence follows, and many others don't.
+In title case, yes. In a sentence case heading, usually yes too: APA, Microsoft and Google all capitalize the first word after the colon. Some publications don't, so choose one way and keep to it. The converter leaves that word in lowercase, so change it by hand.
 
 ### What about camelCase and snake_case?
 

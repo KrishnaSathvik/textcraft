@@ -7,7 +7,7 @@ date: 2025-09-05
 updated: 2026-12-25
 related: word-counting-beyond-simple, how-many-words-should-a-blog-post-be
 ---
-Use about as much placeholder text as the real page will have, then test once with far less and once with far more. The [Lorem Ipsum Generator](/lorem-ipsum) gives you an exact number of words, sentences or paragraphs, as plain text or HTML.
+Use about as much placeholder text as the real page will have, then test once with far less and once with far more. The [Lorem Ipsum Generator](/lorem-ipsum) gives you an exact number of words, sentences or paragraphs. Sentences and paragraphs can also come as HTML.
 
 ## Starting points
 
@@ -17,8 +17,10 @@ Use about as much placeholder text as the real page will have, then test once wi
 | Intro under a headline | 15 to 30 words |
 | Card or list item | 1 to 2 sentences |
 | Product description | 1 to 2 paragraphs |
-| Article page | 5 to 8 paragraphs |
+| Article page | 14 to 20 paragraphs |
 | Table cell | 1 to 4 words |
+
+A generated sentence has 8 to 19 words and a paragraph about 60, so 14 to 20 paragraphs come to roughly 850 to 1,200 words. The generator makes up to 20 at a time. For more, generate a second batch.
 
 If the site already exists, measure it instead. Paste a few real entries into the [Word Counter](/word-counter) and use the shortest, a typical one and the longest.
 
@@ -38,16 +40,18 @@ Lorem ipsum hides one more problem. Its words are fairly short, so add one very 
 }
 ```
 
-In a flex or grid layout the item may also need `min-width: 0`, because by default it refuses to get narrower than its longest word.
+`anywhere` also lets an item in a flex or grid layout get narrower than its longest word. With the older `overflow-wrap: break-word`, the item needs `min-width: 0` as well.
 
 ## Plain text or HTML
 
-Choose plain text for Figma, slides and form fields. Choose HTML for a template, where each paragraph needs its own tag:
+Choose plain text for Figma, slides and form fields. For a template, tick "Wrap in HTML <p> tags", so that each paragraph gets its own tag. The result has this form:
 
 ```html
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 ```
+
+Classic words suit most mockups. Tech and Corporate use English words, which can look more natural in a business layout.
 
 A generator only makes paragraphs. A real article also has headings, lists, links, quotes and images, so add at least one of each to an article template before you call it finished.
 
@@ -87,8 +91,10 @@ Lorem ipsum is based on "De finibus bonorum et malorum", which Cicero wrote in 4
 Placeholder text on a live page looks like a mistake to visitors, and search engines can index it. Search the project for it:
 
 ```bash
-grep -rin "lorem\|dolor sit" src/ content/
+grep -rinE "lorem|ipsum|dolor|consectetur|adipiscing" src/ content/
 ```
+
+This finds classic text only. If you used Tech or Corporate words, search for a phrase that you pasted.
 
 Check the database as well, because the text may have been pasted into the CMS and not the code. Page descriptions, image alt text and email templates are the places it hides longest.
 

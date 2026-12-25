@@ -43,12 +43,18 @@ TextCraft
 | From | What to do |
 |------|------------|
 | Google Docs | Copy the list and paste it in. The bullets normally stay behind. |
-| Word | If bullets come along, use Paste Special and Unformatted Text first. |
+| Word | If bullets come along, select the list in Word, switch the bullets off with the Bullets button and copy it again. |
 | Notion | Bullets are copied as `- `. Every line has the same start, so sorting still works. |
 | Excel or Sheets | Copy one column. Each cell becomes one line. |
 | PDF | Long items may be split over two lines. Join those before you sort. |
 
-After sorting, paste the lines into your editor, select them and apply the bullet style again.
+If the lines start with different bullets, such as `-` and `*`, remove those first. Otherwise each kind is sorted as its own group.
+
+After sorting, paste the lines into your editor, select them and apply the bullet style again. In WordPress, select the pasted paragraphs and change them to a List block.
+
+### Lists inside lists
+
+Indented lines start with a space, so they all move to the top and lose their parent. Sort one level at a time.
 
 ### Items that wrap onto a second line
 
@@ -76,7 +82,7 @@ Notion.so
 
 The third one has a space at the end. After sorting, similar entries sit close to each other, which makes them easy to spot and delete by hand.
 
-For links, remove the tracking part from the `?` onwards before you compare. Otherwise the same page appears twice with two different endings.
+For links, remove tracking parameters such as `utm_source` before you compare. Otherwise the same page appears twice with two different endings. Don't cut everything after the `?`, because some links, such as YouTube videos, need it.
 
 ## Other useful orders
 

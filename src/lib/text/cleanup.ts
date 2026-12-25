@@ -38,13 +38,12 @@ export interface CleanupOptions {
   removeExtraSpaces: boolean;
   trimTrailingSpaces: boolean;
   smartToAsciiQuotes: boolean;
-  normalizeLineBreaks: boolean;
 }
 
 export const cleanupText = (text: string, options: CleanupOptions): string => {
-  let result = text;
+  // Browsers already hand over pasted text with LF only; this keeps the function right for any caller.
+  let result = normalizeLineBreaks(text);
 
-  if (options.normalizeLineBreaks) result = normalizeLineBreaks(result);
   if (options.removeExtraSpaces) result = removeExtraSpaces(result);
   if (options.trimTrailingSpaces) result = trimTrailingSpaces(result);
   if (options.removeExtraBlankLines) result = removeExtraBlankLines(result);
@@ -53,7 +52,7 @@ export const cleanupText = (text: string, options: CleanupOptions): string => {
   if (options.smartToAsciiQuotes) result = smartToAsciiQuotes(result);
 
   // Only trim the ends when a whitespace option asked for it, so an
-  // all-unticked run leaves the text byte-for-byte unchanged.
+  // all-unticked run leaves the text unchanged.
   if (
     options.joinLines ||
     options.removeExtraBlankLines ||
@@ -61,7 +60,8 @@ export const cleanupText = (text: string, options: CleanupOptions): string => {
     options.trimTrailingSpaces ||
     options.removeExtraSpaces
   ) {
-    result = result.trim();
+    // Keep the first line's indentation when spaces are not being collapsed.
+    result = options.removeExtraSpaces ? result.trim() : result.replace(/^(?:[^\S\n]*\n)+/, '').trimEnd();
   }
   return result;
 };

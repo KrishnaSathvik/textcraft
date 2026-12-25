@@ -188,10 +188,6 @@ export const TOOLS: ToolConfig[] = [
           term: 'Convert smart quotes',
           text: 'Turns the curly quotes that Word and Google Docs insert into plain ones, which code, CSV files and command lines expect.',
         },
-        {
-          term: 'Normalize line breaks',
-          text: 'Converts Windows (CRLF) and old Mac (CR) line endings to a plain LF, so files from different systems compare cleanly.',
-        },
       ],
     },
     faqs: [
@@ -250,7 +246,7 @@ export const TOOLS: ToolConfig[] = [
         },
         {
           term: 'Whitespace',
-          text: 'Counts as a change in line mode, so an extra space at the end of a line is reported. If a whole file shows as changed, the two versions probably use different line endings.',
+          text: 'Counts as a change in line mode, so an extra space at the end of a line is reported. Word mode ignores spaces. Line endings (LF or CRLF) are not compared, because browsers turn them all into LF when you paste.',
         },
       ],
     },
@@ -273,7 +269,7 @@ export const TOOLS: ToolConfig[] = [
       {
         question: 'How large can the texts be?',
         answer:
-          'A few thousand lines on each side is comfortable. The comparison looks at every pair of lines that differ, so very large files get slow. Use git diff for those.',
+          'A few thousand lines on each side is comfortable. The comparison looks at every pair of lines that differ, so very large files get slow, and beyond a limit the changed part is shown as one replaced block. Use git diff for those.',
       },
     ],
     guides: [
@@ -351,7 +347,7 @@ export const TOOLS: ToolConfig[] = [
       heading: 'Options',
       items: [
         {
-          term: 'Content type',
+          term: 'Words from',
           text: 'Classic uses the familiar Latin-looking words. Tech draws on programming terms such as endpoint, schema and callback. Corporate uses business buzzwords.',
         },
         {
@@ -363,8 +359,8 @@ export const TOOLS: ToolConfig[] = [
           text: 'Opens classic text with the well-known first words, so everyone can see at a glance that it is a placeholder.',
         },
         {
-          term: 'HTML format',
-          text: 'Wraps paragraphs in <p> tags, ready to paste into a template. The download is then saved as an .html file.',
+          term: 'Wrap in HTML <p> tags',
+          text: 'Puts paragraphs in <p> tags, ready to paste into a template. The download is then saved as an .html file.',
         },
       ],
     },
@@ -377,7 +373,7 @@ export const TOOLS: ToolConfig[] = [
       {
         question: 'How much placeholder text do I need?',
         answer:
-          'Match the real thing. Use two or three sentences for a card, and three to five paragraphs for an article page.',
+          'Match the real thing. Use one or two sentences for a card, and 14 to 20 paragraphs for an article page. A paragraph has about 60 words.',
       },
       {
         question: 'Why does the text change when I press Generate?',

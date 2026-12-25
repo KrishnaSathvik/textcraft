@@ -40,7 +40,7 @@ Martinez, Zoe
 Patel, Dev
 ```
 
-In Excel or Google Sheets you can make this column with a formula. For a first and last name in A2, `=TEXTAFTER(A2," ")&", "&TEXTBEFORE(A2," ")` works in Excel 365. In Google Sheets, `=REGEXREPLACE(A2,"^(\S+)\s+(.+)$","$2, $1")` does the same. Check names with more than two parts by hand.
+In Excel or Google Sheets you can make this column with a formula. For a first and last name in A2, `=TEXTAFTER(A2," ")&", "&TEXTBEFORE(A2," ")` works in Excel 365 and Excel 2024. In Google Sheets, `=REGEXREPLACE(A2,"^(\S+)\s+(.+)$","$2, $1")` does the same. Check names with more than two parts by hand.
 
 ## Sorting a spreadsheet column
 
@@ -50,7 +50,7 @@ Don't do this if the other columns belong to those cells, because only the copie
 
 ## Sorting a comma-separated list
 
-`pears, apples, plums` is one line to the sorter. Split it first. In VS Code, Word or Google Docs, use find and replace to turn each comma and space into a line break. In VS Code, switch on regular expressions and replace `, ` with `\n`.
+`pears, apples, plums` is one line to the sorter. Split it first, with find and replace in VS Code or Word. In VS Code, switch on regular expressions and replace `, ` with `\n`. In Word, replace `, ` with `^p`. Google Docs can't insert line breaks this way.
 
 ## Removing duplicates
 
@@ -72,12 +72,12 @@ banana
 cherry
 ```
 
-Only exact copies are removed. "Apple" and "apple" are both kept, and so is "apple " with a space at the end. If you expect differences like these, run the list through the [Case Converter](/case-converter) in lowercase and trim the spaces with the [Line Breaks Remover](/line-breaks) first. Untick "Join lines" there, or the list becomes one line.
+Only exact copies are removed. "Apple" and "apple" are both kept, and so is "apple " with a space at the end. If you expect differences like these, run the list through the [Case Converter](/case-converter) in lowercase and trim the spaces with the [Line Breaks Remover](/line-breaks) first. Untick "Join lines" there, or the list becomes one line. Lowercase also takes the capitals off names, so do this only when you can live with that.
 
 ## Why a line ends up in the wrong place
 
-- **It starts with a space.** Spaces sort before letters, so an indented line moves to the top.
-- **It starts with a number.** In an alphabetical sort, 10 comes before 2, because the first characters are compared first. Use "Numbers up" for a numbered list.
+- **It starts with a space.** Spaces sort before letters, so an indented line moves to the top. Delete the space before you sort.
+- **It starts with a number.** In an alphabetical sort, 10 comes before 2, because the first characters are compared first. Use "Numbers up" for a numbered list. It reads plain numbers such as 12 at the start of a line, and not `1,200`, `$5` or `Item 10`.
 - **It starts with "The" or "A".** Libraries skip these words when they file titles. The sorter doesn't, so write "Hobbit, The" if you need that order.
 - **It starts with a bullet.** `- pear` and `* apple` are compared by their bullets first. Remove the bullets before sorting.
 

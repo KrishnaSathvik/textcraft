@@ -7,7 +7,7 @@ date: 2026-06-24
 updated: 2026-12-25
 related: how-many-words-should-a-blog-post-be, word-counting-beyond-simple
 ---
-Divide the word count by 225 for silent reading and by 130 for speaking aloud. A text of 1,000 words takes about four and a half minutes to read and a little under eight minutes to say. The [Word Counter](/word-counter) shows both numbers as you type.
+Divide the word count by 225 for silent reading and by 130 for speaking aloud. A text of 1,000 words takes about four and a half minutes to read and a little under eight minutes to say. The [Word Counter](/word-counter) shows both as you type. Under a minute it shows seconds, and above that it rounds to the nearest minute.
 
 ## Words to minutes
 
@@ -38,9 +38,9 @@ Plan for about 90% of the slot. A 20-minute talk with a script of 2,300 words le
 
 ## Where the numbers come from
 
-People read faster than they speak. A 2019 review by Marc Brysbaert, which combined 190 studies, found an average of 238 words a minute for silent reading of English non-fiction, and 183 for reading aloud. TextCraft uses 225 for reading, which is slightly careful.
+People read faster than they speak. A 2019 review by Marc Brysbaert, which [combined 190 studies](https://doi.org/10.1016/j.jml.2019.104047), found an average of 238 words a minute for silent reading of English non-fiction, and 183 for reading aloud. TextCraft uses 225 for reading, which is slightly careful.
 
-Speaking to an audience is slower than reading aloud, because you pause, look up and stress words. Most talks fall between 110 and 160 words a minute, and 130 is a comfortable middle.
+Speaking to an audience is slower than reading aloud, because you pause, look up and stress words. Common advice for talks is 100 to 150 words a minute, and 130 is a comfortable middle.
 
 ## When reading takes longer
 
@@ -55,8 +55,9 @@ For a tutorial with code, adding a quarter to the estimate is reasonable. On the
 
 - You show slides or a live demo.
 - You take questions.
-- You are nervous. Most people then speed up, so a rehearsal at home can be longer than the real talk.
 - An interpreter works alongside you. Plan for far fewer words.
+
+Nerves can work the other way. Some people speed up in front of an audience, so the real talk ends sooner than the rehearsal.
 
 ## Example: a five-minute talk
 
@@ -85,7 +86,7 @@ Leave it off very short posts. "1 min read" doesn't help anyone decide.
 
 ### How many words is a five-minute speech?
 
-About 650 at a normal pace, and between 550 and 750 for most speakers.
+About 650 at a normal pace. Plan for 550 if you speak slowly and 750 if you speak fast.
 
 ### How long does it take to read 1,000 words?
 

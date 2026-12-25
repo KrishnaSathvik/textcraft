@@ -9,7 +9,6 @@ const OFF: CleanupOptions = {
   removeExtraSpaces: false,
   trimTrailingSpaces: false,
   smartToAsciiQuotes: false,
-  normalizeLineBreaks: false,
 };
 
 describe('cleanupText', () => {
@@ -19,9 +18,7 @@ describe('cleanupText', () => {
   });
 
   it('joins text with Windows line endings', () => {
-    expect(cleanupText('one\r\ntwo\r\n\r\nthree', { ...OFF, joinLines: true, keepParagraphs: true, normalizeLineBreaks: true })).toBe(
-      'one two\n\nthree'
-    );
+    expect(cleanupText('one\r\ntwo\r\n\r\nthree', { ...OFF, joinLines: true, keepParagraphs: true })).toBe('one two\n\nthree');
   });
 
   it('shrinks or removes blank lines', () => {
@@ -37,7 +34,11 @@ describe('cleanupText', () => {
     expect(cleanupText('a\u00a0\u00a0b\u00a0\nc', { ...OFF, removeExtraSpaces: true, trimTrailingSpaces: true })).toBe('a b\nc');
   });
 
+  it('keeps the first line indented when spaces are not collapsed', () => {
+    expect(cleanupText('\n    if x:  \n        go()\n', { ...OFF, trimTrailingSpaces: true })).toBe('    if x:\n        go()');
+  });
+
   it('leaves the text alone when every option is off', () => {
-    expect(cleanupText('  a \r\n\r\n\r\n b ', OFF)).toBe('  a \r\n\r\n\r\n b ');
+    expect(cleanupText('  a \n\n\n b ', OFF)).toBe('  a \n\n\n b ');
   });
 });

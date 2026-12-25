@@ -401,6 +401,22 @@ export const TOOLS: ToolConfig[] = [
   },
 ];
 
+const ALL_GUIDES: GuideLink[] = TOOLS.flatMap((tool) => tool.guides);
+
+export const GUIDE_COUNT = ALL_GUIDES.length;
+
+/** The guides shown on the home page. The guides page lists all of them. */
+export const HOME_GUIDES = [
+  { slug: 'alphabetize-list-online', summary: 'Sort by first name or surname, and drop the duplicates.' },
+  { slug: 'mastering-text-case-conversion', summary: 'Which languages use each one, and how to convert between them.' },
+  { slug: 'remove-extra-line-breaks-from-pdf-word-email', summary: 'Turn chopped-up lines back into normal paragraphs.' },
+  { slug: 'compare-two-text-versions-online', summary: 'Find every change, here or in Word, Google Docs and Git.' },
+].map((pick) => {
+  const guide = ALL_GUIDES.find((g) => g.slug === pick.slug);
+  if (!guide) throw new Error(`Unknown home page guide "${pick.slug}"`);
+  return { ...guide, summary: pick.summary };
+});
+
 export const TOOL_BY_PATH: Record<string, ToolConfig> = Object.fromEntries(TOOLS.map((t) => [t.path, t]));
 
 export const getTool = (slug: string): ToolConfig => {

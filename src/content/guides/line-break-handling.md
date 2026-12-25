@@ -5,7 +5,7 @@ description: How line endings, byte order marks, non-breaking spaces and wrong e
 tool: line-breaks
 date: 2025-09-05
 updated: 2026-12-25
-related: remove-extra-line-breaks-from-pdf-word-email, text-diff-algorithms
+related: curly-quotes-break-code, remove-extra-line-breaks-from-pdf-word-email
 ---
 When two texts look the same but a program says they differ, the cause is almost always a character you can't see. The usual ones are Windows line endings, a byte order mark, a non-breaking space or a file read with the wrong encoding. The [Line Breaks Remover](/line-breaks) cleans up stray and non-breaking spaces in pasted text. Line endings and BOMs live in files, so this guide shows how to find and fix them there.
 

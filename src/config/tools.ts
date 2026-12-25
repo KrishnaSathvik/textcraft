@@ -91,6 +91,8 @@ export const TOOLS: ToolConfig[] = [
     guides: [
       { slug: 'alphabetize-list-online', title: 'How to alphabetize a list of names or lines' },
       { slug: 'sort-bullet-lists-for-blog-posts', title: 'How to sort and clean bullet lists' },
+      { slug: 'sort-lines-vscode-notepad-plus-plus-terminal', title: 'Sort lines in VS Code, Notepad++ and the terminal' },
+      { slug: 'remove-duplicate-lines-keep-order', title: 'Remove duplicate lines and keep the order' },
     ],
   },
   {
@@ -215,6 +217,7 @@ export const TOOLS: ToolConfig[] = [
       { slug: 'remove-extra-line-breaks-from-pdf-word-email', title: 'Remove line breaks from PDF, Word and email text' },
       { slug: 'fix-broken-line-breaks-newsletter-paste', title: 'Fix broken lines when pasting into newsletters' },
       { slug: 'line-break-handling', title: 'LF, CRLF, BOMs and other invisible characters' },
+      { slug: 'curly-quotes-break-code', title: 'Fix curly quotes that break code' },
     ],
   },
   {

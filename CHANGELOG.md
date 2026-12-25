@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text Diff Checker: the word diff marks only the words that changed, and long texts no longer exhaust memory.
 - Word Counter: counts words in every alphabet.
 - All 13 guides were checked against sources and the tools, and corrected.
+- Three new guides: sorting lines in editors and the terminal, removing duplicate lines without sorting, and curly quotes that break code. The reading time guide has a table for reading aloud.
 - Removed Google Analytics, which never recorded a visit. The site has no visit tracking.
 
 ### Added

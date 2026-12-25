@@ -21,6 +21,20 @@ Divide the word count by 225 for silent reading and by 130 for speaking aloud. A
 | 2,000 | 8 min 53 sec | 15 min 23 sec |
 | 3,000 | 13 min 20 sec | 23 min 5 sec |
 
+## How long 500 words take out loud
+
+Reading 500 words aloud takes about 2 minutes 45 seconds at a normal reading pace, and just under 4 minutes as a talk. A slow speaker needs about four and a half.
+
+| Words | Reading aloud, 183 a minute | Giving a talk, 130 a minute |
+|-------|-----------------------------|-----------------------------|
+| 250 | 1 min 22 sec | 1 min 55 sec |
+| 500 | 2 min 44 sec | 3 min 51 sec |
+| 750 | 4 min 6 sec | 5 min 46 sec |
+| 1,000 | 5 min 28 sec | 7 min 42 sec |
+| 1,500 | 8 min 12 sec | 11 min 32 sec |
+
+Use the middle column for reading a page to one person or checking a draft by ear. Use the right-hand column for a speech or a presentation, where you pause and stress words. To know your own time, read 250 words with a timer and double the result.
+
 ## Minutes to words
 
 This is the table you need when you have a time slot to fill.
@@ -87,6 +101,10 @@ Leave it off very short posts. "1 min read" doesn't help anyone decide.
 ### How many words is a five-minute speech?
 
 About 650 at a normal pace. Plan for 550 if you speak slowly and 750 if you speak fast.
+
+### How long does it take to read 500 words out loud?
+
+Just under three minutes at a normal reading pace, and just under four minutes as a talk.
 
 ### How long does it take to read 1,000 words?
 

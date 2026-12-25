@@ -5,7 +5,7 @@ description: Sort a list of names, words or spreadsheet cells from A to Z, sort 
 tool: text-sorter
 date: 2026-06-24
 updated: 2026-12-25
-related: sort-bullet-lists-for-blog-posts, remove-extra-line-breaks-from-pdf-word-email
+related: sort-lines-vscode-notepad-plus-plus-terminal, sort-bullet-lists-for-blog-posts
 ---
 Put one item on each line, paste the list into the [Text Sorter](/text-sorter) and keep "A to Z" selected. The sorted list appears next to it. Tick "Also remove duplicate lines" if the list may contain repeats.
 

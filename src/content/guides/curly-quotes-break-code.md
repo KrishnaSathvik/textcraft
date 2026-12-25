@@ -15,16 +15,16 @@ Two of those matter most, because they are on by default. "Join lines" runs the 
 
 | Where | Message |
 |-------|---------|
-| Python | `SyntaxError: invalid character '“' (U+201C)` |
-| Python, only the closing quote is curly | `SyntaxError: unterminated string literal` |
-| Python 3.8 and earlier 3 versions | `SyntaxError: invalid character in identifier` |
-| JavaScript in Chrome and Node.js | `SyntaxError: Invalid or unexpected token` |
-| JavaScript in Firefox | `SyntaxError: illegal character U+201C` |
+| Python | `invalid character '“' (U+201C)` |
+| Python, only the closing quote is curly | `unterminated string literal` |
+| Python 3.8 and earlier 3 versions | `invalid character in identifier` |
+| JavaScript in Chrome and Node.js | `Invalid or unexpected token` |
+| JavaScript in Firefox | `illegal character U+201C` |
 | `JSON.parse` in Node.js, curly quotes around a key | `Expected property name or '}' in JSON at position 1` |
 | SQLite | `no such column: ‘Ann’` |
 | C, with GCC | `stray '\342' in program` |
 
-`U+201C` and `U+201D` are the double curly quotes. `U+2018` and `U+2019` are the single ones, and `U+2019` is also the curly apostrophe.
+Python and JavaScript put `SyntaxError:` in front of theirs. `U+201C` and `U+201D` are the double curly quotes. `U+2018` and `U+2019` are the single ones, and `U+2019` is also the curly apostrophe.
 
 ### When the error is missing or misleading
 

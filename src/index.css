@@ -142,8 +142,15 @@
     @apply rounded bg-selected px-1.5 py-0.5 font-mono text-[0.875em];
     overflow-wrap: anywhere;
   }
+  /* Commands in the first columns stay whole. Longer text in the last column may wrap at spaces. */
   .guide td > code {
     @apply whitespace-nowrap;
+    overflow-wrap: normal;
+  }
+  .guide td:last-child > code {
+    @apply whitespace-normal;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .guide pre {
     @apply overflow-x-auto rounded-md border bg-raised p-4 font-mono text-sm leading-relaxed;

@@ -6,7 +6,7 @@ describe('ogImageForPath', () => {
     expect(OG_IMAGE_PATH).toBe('/og-image.png');
     expect(OG_IMAGE).toBe('https://www.textcraft.dev/og-image.png');
     expect(ogImageForPath('/')).toBe(OG_IMAGE);
-    expect(ogImageForPath('/about')).toBe(OG_IMAGE);
+    expect(ogImageForPath('/blog')).toBe(OG_IMAGE);
   });
 
   it('maps live tool routes to matching og cards', () => {

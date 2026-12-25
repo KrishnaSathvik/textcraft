@@ -33,16 +33,19 @@ export const countStats = (text: string): TextStats => {
   const chars = normalized.length;
   const charsNoSpaces = normalized.replace(/\s/g, "").length;
   
-  // Word count: match sequences of non-whitespace characters
-  const words = (normalized.trim().match(/\b\S+\b/g) || []).length;
+  // A word is anything between spaces that contains a letter or a digit.
+  const words = normalized.split(/\s+/).filter((piece) => /[\p{L}\p{N}]/u.test(piece)).length;
   
-  // Sentence count: look for sentence endings (.!?) followed by space/quotes or end of string
+  // Sentences end at . ! or ? followed by a space or the end of the text.
   // Common abbreviations ("Dr.", "e.g.") don't end a sentence.
   const forSentences = normalized
     .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Mt|vs|approx|Inc|Ltd|Co)\./g, (m) => m.slice(0, -1))
     .replace(/\b(?:e\.g|i\.e|a\.m|p\.m)\./gi, (m) => m.replace(/\./g, ''));
-  const sentences = (forSentences.match(/([.!?]+[""')]*(\s|$))/g) || []).length || (words ? 1 : 0);
-  
+  const terminated = forSentences.match(/[.!?]+["'”’)\]]*(?=\s|$)|[。！？]+/g)?.length ?? 0;
+  // Text after the last full stop still counts as a sentence.
+  const rest = forSentences.split(/[.!?]+["'”’)\]]*(?=\s|$)|[。！？]+/).pop() ?? '';
+  const sentences = terminated + (/[\p{L}\p{N}]/u.test(rest) ? 1 : 0);
+
   // Paragraph count: split by double line breaks
   const paragraphs = normalized.split(/\n\s*\n/).filter(p => p.trim()).length || (words ? 1 : 0);
   

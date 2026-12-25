@@ -1,136 +1,66 @@
-# TextCraft 🛠️
+# TextCraft
 
-> Professional text processing tools that run entirely in your browser. Fast, secure, and always available.
+Text tools for developers and writers. Everything runs in the browser, and pasted text is not uploaded.
 
-[![Website](https://img.shields.io/badge/Website-www.textcraft.dev-blue)](https://www.textcraft.dev)
-[![Email](https://img.shields.io/badge/Email-textcraftdev@gmail.com-red)](mailto:textcraftdev@gmail.com)
+Live at [www.textcraft.dev](https://www.textcraft.dev).
 
-## ✨ Features
+## Tools
 
-- 🚀 **Lightning Fast** - Instant processing with zero server round-trips
-- 🔒 **Privacy First** - Your data never leaves your device
-- 🌐 **Always Available** - Works offline once loaded
-- 📱 **Mobile Friendly** - Responsive design for all devices
-- 🎨 **Modern UI** - Clean, intuitive interface
-- 🆓 **Completely Free** - No usage limits or hidden costs
+| Tool | What it does |
+|------|--------------|
+| [Text Sorter](https://www.textcraft.dev/text-sorter) | Sort lines, remove duplicates |
+| [Case Converter](https://www.textcraft.dev/case-converter) | camelCase, PascalCase, snake_case, kebab-case, Title Case and more |
+| [Line Breaks Remover](https://www.textcraft.dev/line-breaks) | Repair text copied from PDFs, emails and Word |
+| [Text Diff Checker](https://www.textcraft.dev/diff-checker) | Compare two texts by line or by word |
+| [Word Counter](https://www.textcraft.dev/word-counter) | Words, characters, sentences, reading and speaking time |
+| [Lorem Ipsum Generator](https://www.textcraft.dev/lorem-ipsum) | Placeholder text, plain or as HTML |
 
-## 🛠️ Tools
+## Development
 
-### Word Counter
-Count words, characters, sentences, and paragraphs with live reading time estimates. Perfect for writers, bloggers, and content creators.
-
-### Case Converter
-Transform text between different cases: UPPERCASE, lowercase, Title Case, camelCase, kebab-case, snake_case, and more.
-
-### Line Breaks Remover
-Clean up and normalize text whitespace and formatting. Remove extra line breaks, normalize spacing, and format text properly.
-
-### Text Diff Checker
-Compare two texts and highlight differences side by side. Great for reviewing changes, comparing versions, and finding discrepancies.
-
-### Lorem Ipsum Generator
-Generate placeholder text for your projects and mockups. Choose from different types and lengths of Lorem Ipsum text.
-
-### Text Sorter
-Sort and organize text lines alphabetically, by length, remove duplicates, and clean up lists.
-
-## 🌐 Live Website
-
-Visit [www.textcraft.dev](https://www.textcraft.dev) to use TextCraft online.
-
-## 📧 Contact
-
-- **Email**: textcraftdev@gmail.com
-- **Website**: [www.textcraft.dev](https://www.textcraft.dev)
-
-## ⚠️ Important Notice
-
-This project and its design are proprietary. The code, design, and user interface are protected intellectual property. Unauthorized copying, distribution, or use of this design is strictly prohibited.
-
-## 🏗️ Project Structure
-
-```
-textcraft/
-├── public/                 # Static assets
-├── src/
-│   ├── components/        # Reusable UI components
-│   │   ├── ui/           # Base UI components
-│   │   └── layouts/      # Layout components
-│   ├── hooks/            # Custom React hooks
-│   ├── lib/              # Utility functions
-│   │   └── text/         # Text processing utilities
-│   ├── pages/            # Page components
-│   │   └── tools/        # Individual tool pages
-│   └── main.tsx          # Application entry point
-├── docs/                 # Generated documentation
-├── tests/                # Test files
-└── README.md
+```bash
+npm install
+npm run dev        # http://localhost:8080
+npm run test:run
+npm run lint
+npm run build      # writes dist/
 ```
 
-## 🔒 Proprietary Software
+React 18, TypeScript, Tailwind CSS and Vite.
 
-TextCraft is proprietary software. The source code, design, and user interface are protected intellectual property.
+## How the build works
 
-### Terms of Use
+`npm run build` has three steps: it builds the browser files, builds the same app for Node, and then runs `scripts/prerender.mjs`. That script writes a finished HTML file for every page, plus `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`. In the browser, React takes over the finished HTML.
 
-- This software is provided for personal and commercial use
-- The design and user interface are proprietary and protected
-- Unauthorized copying, distribution, or reverse engineering is prohibited
-- Any violation of these terms may result in legal action
+Because of this, the first render must not depend on the browser. Read `localStorage`, `window` and random values in event handlers or effects.
 
-## 🐛 Bug Reports
+## Where things are
 
-Found a bug? Please report it!
+| Path | Contents |
+|------|----------|
+| `src/config/tools.ts` | The six tools: names, page titles, descriptions, reference text, questions. The home page, sitemap and structured data are built from it. |
+| `src/content/guides/` | One markdown file per guide. The file name is the address under `/blog/`. |
+| `src/lib/text/` | The text functions behind the tools, with tests |
+| `src/lib/head.ts` | Titles, descriptions, canonical addresses and structured data |
+| `src/pages/` | Pages |
+| `src/index.css` | Colors for dark and light |
+| `vercel.json` | Redirects from removed pages, and headers |
 
-Email us at **textcraftdev@gmail.com** with:
-- Clear description of the problem
-- Steps to reproduce
-- Expected vs actual behavior
-- Browser and OS information
-- Screenshots if applicable
+### Add a guide
 
-## 💡 Feature Requests
+1. Create `src/content/guides/my-guide.md` with the same header lines as the others.
+2. Add it to `guides` of its tool in `src/config/tools.ts`.
+3. Run `npm run test:run`. The tests check that links, titles and descriptions are in order.
 
-Have an idea for a new tool or improvement?
+When you change a guide, set its `updated` date. For the home and tool pages, change `PAGES_UPDATED` in `src/config/site.ts`.
 
-Email us at **textcraftdev@gmail.com** with:
-- Description of the feature
-- Use cases and benefits
-- Any mockups or examples
+## Visitor numbers
 
-## 📧 Support
+Page views are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics), which doesn't use cookies. It has to be switched on once in the Vercel project, under Analytics.
 
-For any questions, issues, or feature requests, please contact us at **textcraftdev@gmail.com**.
+## Contact
 
-## 📄 License
+textcraftdev@gmail.com
 
-This is proprietary software. All rights reserved.
+## License
 
-## 🙏 Acknowledgments
-
-- [React](https://reactjs.org/) - UI library
-- [Vite](https://vitejs.dev/) - Build tool
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [Radix UI](https://www.radix-ui.com/) - Accessible components
-- [Lucide React](https://lucide.dev/) - Icons
-
-## 📊 Project Status
-
-- ✅ **Core Tools** - All 6 text processing tools implemented
-- ✅ **Responsive Design** - Mobile and desktop optimized
-- ✅ **SEO Optimized** - Search engine friendly
-- ✅ **Analytics Ready** - Google Analytics 4 integration
-- ✅ **PWA Support** - Progressive Web App features
-
-## 📞 Support
-
-- 📧 **Email**: textcraftdev@gmail.com
-
----
-
-<div align="center">
-  <p>Made with ❤️ by TextCraft</p>
-  <p>
-    <a href="mailto:textcraftdev@gmail.com">Contact</a>
-  </p>
-</div>
+Proprietary. All rights reserved. See [LICENSE](LICENSE).

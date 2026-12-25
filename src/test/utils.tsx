@@ -1,16 +1,12 @@
 import React, { ReactElement } from 'react'
+import { vi } from 'vitest'
 import { render, RenderOptions } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
-import { ThemeProvider } from '../components/ThemeProvider'
 
 // Custom render function that includes providers
 const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
   return (
-    <BrowserRouter>
-      <ThemeProvider defaultTheme="system" storageKey="textcraft-theme">
-        {children}
-      </ThemeProvider>
-    </BrowserRouter>
+    <BrowserRouter>{children}</BrowserRouter>
   )
 }
 
@@ -87,13 +83,4 @@ export const testHelpers = {
 
   // Mock file download
   mockDownload: vi.fn(),
-
-  // Mock analytics
-  mockAnalytics: {
-    track: vi.fn(),
-    page: vi.fn(),
-  },
 }
-
-// Import vi for mocking
-import { vi } from 'vitest'

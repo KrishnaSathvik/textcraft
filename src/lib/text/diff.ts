@@ -1,183 +1,204 @@
+export type DiffType = 'equal' | 'insert' | 'delete';
+
 export interface DiffChunk {
-  type: 'equal' | 'insert' | 'delete';
+  type: DiffType;
   content: string;
   lineNumber?: number;
 }
 
 export interface DiffResult {
   chunks: DiffChunk[];
+  /** Items present only in the new text. */
   additions: number;
+  /** Items present only in the original text. */
   deletions: number;
+  /** Deletions that sit next to an addition, i.e. edited in place. */
   changes: number;
+  /** True when the differing part was too large to match up item by item. */
+  approximate: boolean;
 }
+
+/** Table size (rows x columns) above which the middle part is reported as replaced. */
+const MAX_CELLS = 25_000_000;
+
+interface Op {
+  type: DiffType;
+  /** Index in the original for 'equal' and 'delete', in the new text for 'insert'. */
+  a: number;
+  b: number;
+}
+
+/**
+ * Longest-common-subsequence diff of two lists. Items that match at the start
+ * and the end are skipped first, so a small edit in a long text stays cheap.
+ * Within a changed block, deletions come before insertions.
+ */
+const diffSequences = (a: string[], b: string[]): { ops: Op[]; approximate: boolean } => {
+  let start = 0;
+  while (start < a.length && start < b.length && a[start] === b[start]) start++;
+  let endA = a.length;
+  let endB = b.length;
+  while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+    endA--;
+    endB--;
+  }
+
+  const n = endA - start;
+  const m = endB - start;
+  const approximate = n * m > MAX_CELLS;
+  const ops: Op[] = [];
+  for (let i = 0; i < start; i++) ops.push({ type: 'equal', a: i, b: i });
+
+  let pendingInserts: Op[] = [];
+  const flush = () => {
+    ops.push(...pendingInserts);
+    pendingInserts = [];
+  };
+
+  if (approximate) {
+    for (let i = start; i < endA; i++) ops.push({ type: 'delete', a: i, b: -1 });
+    for (let j = start; j < endB; j++) ops.push({ type: 'insert', a: -1, b: j });
+  } else {
+    // lcs[i * width + j] = LCS length of a[start + i..endA] and b[start + j..endB]
+    const width = m + 1;
+    const lcs = new Uint32Array((n + 1) * width);
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        lcs[i * width + j] =
+          a[start + i] === b[start + j]
+            ? lcs[(i + 1) * width + j + 1] + 1
+            : Math.max(lcs[(i + 1) * width + j], lcs[i * width + j + 1]);
+      }
+    }
+    let i = 0;
+    let j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && a[start + i] === b[start + j]) {
+        flush();
+        ops.push({ type: 'equal', a: start + i, b: start + j });
+        i++;
+        j++;
+      } else if (j >= m || (i < n && lcs[(i + 1) * width + j] >= lcs[i * width + j + 1])) {
+        ops.push({ type: 'delete', a: start + i, b: -1 });
+        i++;
+      } else {
+        pendingInserts.push({ type: 'insert', a: -1, b: start + j });
+        j++;
+      }
+    }
+    flush();
+  }
+
+  for (let i = endA, j = endB; i < a.length; i++, j++) ops.push({ type: 'equal', a: i, b: j });
+  return { ops, approximate };
+};
+
+const count = (ops: Op[]): Pick<DiffResult, 'additions' | 'deletions' | 'changes'> => {
+  let additions = 0;
+  let deletions = 0;
+  let changes = 0;
+  let blockDeletes = 0;
+  let blockInserts = 0;
+  const close = () => {
+    changes += Math.min(blockDeletes, blockInserts);
+    blockDeletes = 0;
+    blockInserts = 0;
+  };
+  for (const op of ops) {
+    if (op.type === 'equal') close();
+    else if (op.type === 'insert') {
+      additions++;
+      blockInserts++;
+    } else {
+      deletions++;
+      blockDeletes++;
+    }
+  }
+  close();
+  return { additions, deletions, changes };
+};
 
 const splitLines = (text: string): string[] => (text === '' ? [] : text.split('\n'));
 
-/**
- * Line diff based on the longest common subsequence of lines.
- * - additions: lines present only in the modified text
- * - deletions: lines present only in the original text
- * - changes:   lines that were modified in place (a deletion paired with an addition)
- */
+/** Compare two texts line by line. */
 export const diffLines = (text1: string, text2: string): DiffResult => {
   const a = splitLines(text1);
   const b = splitLines(text2);
-  const n = a.length;
-  const m = b.length;
-
-  // lcs[i][j] = LCS length of a[i..] and b[j..]
-  const lcs: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
-    }
-  }
-
-  const chunks: DiffChunk[] = [];
-  let additions = 0;
-  let deletions = 0;
-  let changes = 0;
-  let pendingDel = 0;
-  let pendingIns = 0;
-  const flush = () => {
-    changes += Math.min(pendingDel, pendingIns);
-    pendingDel = 0;
-    pendingIns = 0;
+  const { ops, approximate } = diffSequences(a, b);
+  return {
+    chunks: ops.map((op) =>
+      op.type === 'delete'
+        ? { type: op.type, content: a[op.a], lineNumber: op.a + 1 }
+        : { type: op.type, content: b[op.b], lineNumber: op.b + 1 }
+    ),
+    ...count(ops),
+    approximate,
   };
-
-  let i = 0;
-  let j = 0;
-  while (i < n || j < m) {
-    if (i < n && j < m && a[i] === b[j]) {
-      flush();
-      chunks.push({ type: 'equal', content: a[i], lineNumber: j + 1 });
-      i++;
-      j++;
-    } else if (j < m && (i >= n || lcs[i][j + 1] >= lcs[i + 1][j])) {
-      chunks.push({ type: 'insert', content: b[j], lineNumber: j + 1 });
-      additions++;
-      pendingIns++;
-      j++;
-    } else {
-      chunks.push({ type: 'delete', content: a[i], lineNumber: i + 1 });
-      deletions++;
-      pendingDel++;
-      i++;
-    }
-  }
-  flush();
-
-  // Show deletions before insertions within each changed block.
-  const ordered: DiffChunk[] = [];
-  let block: DiffChunk[] = [];
-  const pushBlock = () => {
-    ordered.push(...block.filter((c) => c.type === 'delete'), ...block.filter((c) => c.type === 'insert'));
-    block = [];
-  };
-  for (const c of chunks) {
-    if (c.type === 'equal') {
-      pushBlock();
-      ordered.push(c);
-    } else {
-      block.push(c);
-    }
-  }
-  pushBlock();
-
-  return { chunks: ordered, additions, deletions, changes };
 };
 
-export const diffWords = (text1: string, text2: string): DiffResult => {
-  const words1 = text1 === '' ? [] : text1.split(/(\s+)/);
-  const words2 = text2 === '' ? [] : text2.split(/(\s+)/);
-  
-  const chunks: DiffChunk[] = [];
-  let additions = 0;
-  let deletions = 0;
-  let changes = 0;
-
-  // Simple word-by-word diff
-  const maxWords = Math.max(words1.length, words2.length);
-  
-  for (let i = 0; i < maxWords; i++) {
-    const word1 = words1[i];
-    const word2 = words2[i];
-    
-    if (word1 === undefined) {
-      chunks.push({ type: 'insert', content: word2 });
-      if (word2 && word2.trim()) additions++;
-    } else if (word2 === undefined) {
-      chunks.push({ type: 'delete', content: word1 });
-      if (word1 && word1.trim()) deletions++;
-    } else if (word1 === word2) {
-      chunks.push({ type: 'equal', content: word1 });
-    } else {
-      chunks.push({ type: 'delete', content: word1 });
-      chunks.push({ type: 'insert', content: word2 });
-      if (word1 && word1.trim() && word2 && word2.trim()) changes++;
-    }
-  }
-
-  return { chunks, additions, deletions, changes };
-};
-
-export const generateUnifiedDiff = (text1: string, text2: string, filename1: string = 'original', filename2: string = 'modified'): string => {
-  const lines1 = splitLines(text1);
-  const lines2 = splitLines(text2);
-  
-  let result = `--- ${filename1}\n+++ ${filename2}\n`;
-  
-  // Simple unified diff format
-  const diff = diffLines(text1, text2);
-  let lineNum1 = 1;
-  let lineNum2 = 1;
-  
-  result += `@@ -1,${lines1.length} +1,${lines2.length} @@\n`;
-  
-  for (const chunk of diff.chunks) {
-    switch (chunk.type) {
-      case 'equal':
-        result += ` ${chunk.content}\n`;
-        lineNum1++;
-        lineNum2++;
-        break;
-      case 'delete':
-        result += `-${chunk.content}\n`;
-        lineNum1++;
-        break;
-      case 'insert':
-        result += `+${chunk.content}\n`;
-        lineNum2++;
-        break;
-    }
-  }
-  
-  return result;
+/** Words with the whitespace that follows each one. */
+const splitWords = (text: string): { words: string[]; gaps: string[] } => {
+  const matches = [...text.matchAll(/(\S+)(\s*)/g)];
+  return { words: matches.map((m) => m[1]), gaps: matches.map((m) => m[2]) };
 };
 
 /**
- * Word-level similarity (0-100) between two texts, independent of diff mode.
- * Uses the longest common subsequence of words: 2 * LCS / (words1 + words2).
+ * Compare two texts word by word. Whitespace, and so the place where lines
+ * wrap, is ignored. Neighbouring words of the same type share one chunk.
  */
-export const computeSimilarity = (text1: string, text2: string): number => {
-  const a = text1.split(/\s+/).filter(Boolean);
-  const b = text2.split(/\s+/).filter(Boolean);
-  if (a.length === 0 && b.length === 0) return 100;
-  if (a.length === 0 || b.length === 0) return 0;
-
-  let prev = new Array<number>(b.length + 1).fill(0);
-  for (let i = 1; i <= a.length; i++) {
-    const curr = new Array<number>(b.length + 1).fill(0);
-    for (let j = 1; j <= b.length; j++) {
-      curr[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], curr[j - 1]);
-    }
-    prev = curr;
+export const diffWords = (text1: string, text2: string): DiffResult => {
+  const a = splitWords(text1);
+  const b = splitWords(text2);
+  const { ops, approximate } = diffSequences(a.words, b.words);
+  const chunks: DiffChunk[] = [];
+  for (const op of ops) {
+    const content = op.type === 'delete' ? a.words[op.a] + a.gaps[op.a] : b.words[op.b] + b.gaps[op.b];
+    const last = chunks[chunks.length - 1];
+    if (last?.type === op.type) last.content += content;
+    else chunks.push({ type: op.type, content });
   }
-  return Math.round(((2 * prev[b.length]) / (a.length + b.length)) * 100);
+  return { chunks, ...count(ops), approximate };
 };
 
-/** Plain-text rendering of a visual diff: one chunk per line prefixed with +, - or a space. */
+export const generateUnifiedDiff = (
+  text1: string,
+  text2: string,
+  filename1 = 'original',
+  filename2 = 'modified'
+): string => {
+  const range = (length: number) => `${length === 0 ? 0 : 1},${length}`;
+  const marks: Record<DiffType, string> = { equal: ' ', delete: '-', insert: '+' };
+  const header =
+    `--- ${filename1}\n+++ ${filename2}\n` +
+    `@@ -${range(splitLines(text1).length)} +${range(splitLines(text2).length)} @@\n`;
+  return header + diffLines(text1, text2).chunks.map((c) => `${marks[c.type]}${c.content}\n`).join('');
+};
+
+/**
+ * Word-level similarity (0-100) between two texts, independent of diff mode:
+ * 2 * words in common / (words in both texts).
+ */
+export const computeSimilarity = (text1: string, text2: string): number => {
+  const a = splitWords(text1).words;
+  const b = splitWords(text2).words;
+  if (a.length === 0 && b.length === 0) return 100;
+  const common = diffSequences(a, b).ops.filter((op) => op.type === 'equal').length;
+  return Math.round(((2 * common) / (a.length + b.length)) * 100);
+};
+
+/** Plain-text line diff: one chunk per line prefixed with +, - or a space. */
 export const formatDiffAsText = (diff: DiffResult): string =>
   diff.chunks
-    .map((c) => `${c.type === 'insert' ? '+' : c.type === 'delete' ? '-' : ' '} ${c.content ?? ''}`)
+    .map((c) => `${c.type === 'insert' ? '+' : c.type === 'delete' ? '-' : ' '} ${c.content}`)
     .join('\n');
+
+/** Plain-text word diff in the style of `git diff --word-diff`: [-old-]{+new+}. */
+export const formatWordDiffAsText = (diff: DiffResult): string =>
+  diff.chunks
+    .map(({ type, content }) => {
+      if (type === 'equal') return content;
+      const words = content.trimEnd();
+      const gap = content.slice(words.length);
+      return (type === 'delete' ? `[-${words}-]` : `{+${words}+}`) + gap;
+    })
+    .join('');

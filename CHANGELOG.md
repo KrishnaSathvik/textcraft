@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-25
+- Every page is written as finished HTML at build time. Unknown addresses return a real 404.
+- New design in black, white and blue, in dark and light. All six tools are on the home page.
+- Removed About, Privacy, Terms, FAQ and Compare, with redirects to the home page.
+- 17 guides became 13. Four short ones were merged into two others, with redirects.
+- Case Converter: added PascalCase and CONSTANT_CASE. Sentence case now starts every line with a capital.
+- Line Breaks Remover: paragraphs are kept when joining lines, smart quotes are converted, all blank lines can be removed.
+- Text Diff Checker: the word diff marks only the words that changed, and long texts no longer exhaust memory.
+- Word Counter: counts words in every alphabet.
+- Replaced Google Analytics, which never recorded a visit, with Vercel Web Analytics.
+
 ### Added
 - Comprehensive GitHub README with badges and documentation
 - MIT License file

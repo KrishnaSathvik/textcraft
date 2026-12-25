@@ -3,40 +3,22 @@ import { render, screen } from '../../test/utils'
 import NotFound from '../NotFound'
 
 describe('NotFound', () => {
-  it('renders correctly', () => {
+  it('says that the page is missing', () => {
     render(<NotFound />)
-
     expect(screen.getByText('404')).toBeInTheDocument()
-    expect(screen.getByText('Page not found')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /back to home/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Page not found')
   })
 
-  it('has a link to go back home', () => {
+  it('links to the home page and every tool', () => {
     render(<NotFound />)
-
-    const homeLink = screen.getByRole('link', { name: /back to home/i })
-    expect(homeLink).toBeInTheDocument()
-    expect(homeLink).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: /home page/i })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Word Counter' })).toHaveAttribute('href', '/word-counter')
+    expect(screen.getAllByRole('link')).toHaveLength(7)
   })
 
-  it('displays the correct status code', () => {
+  it('tells search engines not to index it', () => {
     render(<NotFound />)
-
-    expect(screen.getByText('404')).toBeInTheDocument()
-  })
-
-  it('has proper heading structure', () => {
-    render(<NotFound />)
-
-    const heading = screen.getByRole('heading', { level: 1 })
-    expect(heading).toHaveTextContent('Page not found')
-  })
-
-  it('includes helpful description text and popular tools', () => {
-    render(<NotFound />)
-
-    expect(screen.getByText(/could not find/i)).toBeInTheDocument()
-    expect(screen.getByText('Popular tools')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Word Counter' })).toBeInTheDocument()
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull()
   })
 })

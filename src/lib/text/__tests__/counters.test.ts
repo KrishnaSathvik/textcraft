@@ -49,7 +49,7 @@ describe('Text Counters', () => {
 
     it('handles unicode text', () => {
       const stats = countStats(sampleTexts.unicode)
-      expect(stats.words).toBe(1)
+      expect(stats.words).toBe(2)
       expect(stats.chars).toBe(11)
       expect(stats.charsNoSpaces).toBe(9)
     })
@@ -121,5 +121,25 @@ describe('sub-minute reading time', () => {
 describe('sentence count ignores abbreviations', () => {
   it('does not split on Dr. / e.g.', () => {
     expect(countStats('Dr. Smith arrived. He said hi, e.g. hello. Then left!').sentences).toBe(3)
+  })
+})
+
+describe('countStats word and sentence rules', () => {
+  it('counts words in other alphabets', () => {
+    expect(countStats('Привет, мир').words).toBe(2)
+    expect(countStats('مرحبا بالعالم').words).toBe(2)
+  })
+
+  it('does not count a dash or symbol on its own', () => {
+    expect(countStats('Ship it - on Friday.').words).toBe(4)
+    expect(countStats('state-of-the-art don’t').words).toBe(2)
+  })
+
+  it('counts a last sentence without a full stop', () => {
+    expect(countStats('First one. Second one').sentences).toBe(2)
+  })
+
+  it('handles curly quotes after the full stop', () => {
+    expect(countStats('“Stop.” He left.').sentences).toBe(2)
   })
 })

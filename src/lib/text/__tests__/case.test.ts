@@ -166,3 +166,22 @@ describe('capitalizeWords apostrophes', () => {
     expect(capitalizeWords('éclair über')).toBe('Éclair Über')
   })
 })
+
+describe('developer cases', () => {
+  it('converts to PascalCase and CONSTANT_CASE', () => {
+    expect(transformCase('user profile id', 'pascal')).toBe('UserProfileId')
+    expect(transformCase('userProfileId', 'constant')).toBe('USER_PROFILE_ID')
+    expect(transformCase('parseHTTPResponse', 'snake')).toBe('parse_http_response')
+  })
+
+  it('converts each line on its own', () => {
+    expect(transformCase('user_id\ncreated_at', 'pascal')).toBe('UserId\nCreatedAt')
+  })
+})
+
+describe('sentence case', () => {
+  it('starts every line and sentence with a capital', () => {
+    expect(transformCase('TEAM AGENDA\nNEXT STEPS', 'sentence')).toBe('Team agenda\nNext steps')
+    expect(transformCase('ONE. TWO? éCLAIR', 'sentence')).toBe('One. Two? Éclair')
+  })
+})

@@ -100,25 +100,13 @@ export const testUrls = {
   lineBreaks: 'https://www.textcraft.dev/line-breaks',
   diffChecker: 'https://www.textcraft.dev/diff-checker',
   loremIpsum: 'https://www.textcraft.dev/lorem-ipsum',
-  about: 'https://www.textcraft.dev/about',
-  faq: 'https://www.textcraft.dev/faq',
-  privacy: 'https://www.textcraft.dev/privacy',
-  terms: 'https://www.textcraft.dev/terms',
   blog: 'https://www.textcraft.dev/blog',
-  comparisons: 'https://www.textcraft.dev/comparisons',
 }
 
 export const mockUser = {
   email: 'test@example.com',
   name: 'Test User',
   id: 'test-user-123',
-}
-
-export const mockAnalytics = {
-  track: vi.fn(),
-  page: vi.fn(),
-  identify: vi.fn(),
-  reset: vi.fn(),
 }
 
 export const mockClipboard = {

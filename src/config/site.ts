@@ -1,8 +1,10 @@
 export const SITE_URL = 'https://www.textcraft.dev';
 export const SITE_NAME = 'TextCraft';
-export const CONTACT_EMAIL = 'textcraftdev@gmail.com';
 
-/** Per-route OG cards in /public/og. Unmapped routes fall back to the homepage card. */
+/** Date of the last real content change to the home and tool pages (sitemap lastmod). */
+export const PAGES_UPDATED = '2026-12-25';
+
+/** Per-route preview cards in /public/og. Other routes use the home page card. */
 export const PAGE_OG_IMAGES: Record<string, string> = {
   '/': '/og-image.png',
   '/word-counter': '/og/word-counter.png',
@@ -16,9 +18,6 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
 export const OG_IMAGE_PATH = PAGE_OG_IMAGES['/'];
 export const OG_IMAGE = `${SITE_URL}${OG_IMAGE_PATH}`;
 
-export function ogImageForPath(path?: string): string {
-  if (!path) {
-    return OG_IMAGE;
-  }
+export function ogImageForPath(path = '/'): string {
   return `${SITE_URL}${PAGE_OG_IMAGES[path] ?? OG_IMAGE_PATH}`;
 }

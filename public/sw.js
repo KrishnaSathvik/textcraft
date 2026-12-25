@@ -7,7 +7,7 @@
 //    change on every build so they can never be stale.
 // Bump CACHE_VERSION to drop every older cache on activate.
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = `textcraft-${CACHE_VERSION}`;
 const PRECACHE = ['/offline.html'];
 

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { buildLlmsTxt, buildRobotsTxt } from '../discoveryFiles';
+import { GUIDES } from '../guides';
+import { buildLlmsTxt, buildRobotsTxt, buildSitemap } from '../discoveryFiles';
 
 describe('buildLlmsTxt', () => {
   const llms = buildLlmsTxt();
 
-  it('uses the v2 H1 and summary shape', () => {
+  it('starts with the name and a summary', () => {
     expect(llms.startsWith('# TextCraft\n')).toBe(true);
-    expect(llms).toContain('> TextCraft provides free, privacy-first browser-based text processing tools.');
+    expect(llms).toContain('> Text tools for developers and writers.');
   });
 
   it('lists live tool paths from the site registry', () => {
@@ -67,5 +68,21 @@ describe('buildRobotsTxt', () => {
     expect(trainingBlock).toContain('User-agent: GPTBot\nDisallow: /');
     expect(trainingBlock).toContain('User-agent: ClaudeBot\nDisallow: /');
     expect(trainingBlock).toContain('User-agent: Google-Extended\nDisallow: /');
+  });
+});
+
+describe('buildSitemap', () => {
+  const urls = [...buildSitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+
+  it('lists the home page, six tools, the guide list and every guide once', () => {
+    expect(urls).toHaveLength(1 + 6 + 1 + GUIDES.length);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls[0]).toBe('https://www.textcraft.dev/');
+  });
+
+  it('leaves out the removed pages', () => {
+    for (const path of ['about', 'privacy', 'terms', 'faq', 'comparisons']) {
+      expect(urls).not.toContain(`https://www.textcraft.dev/${path}`);
+    }
   });
 });

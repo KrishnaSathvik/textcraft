@@ -1,130 +1,99 @@
-/** Inline markdown for authored in-repo blog content (not user-supplied). */
-function formatInline(text: string): string {
-  return text
-    .replace(
-      /\[([^\]]+)\]\((\/[^)]+)\)/g,
-      '<a href="$2" class="text-primary hover:underline font-medium">$1</a>'
-    )
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
-}
+/**
+ * Renders the small markdown subset used by the guides in src/content/guides:
+ * headings, paragraphs, lists, tables, quotes, fenced code, links, bold,
+ * italic and inline code. The guides are written in this repo, but text is
+ * still escaped so that samples such as `<p>` show up as written.
+ */
+const escapeHtml = (text: string): string =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function parseTableRow(line: string): string[] {
-  return line
+export const slugify = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[`*]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const formatInline = (text: string): string => {
+  // Take inline code out first so nothing inside it is treated as markdown.
+  const code: string[] = [];
+  const rest = text.replace(/`([^`]+)`/g, (_, content: string) => `\uE000${code.push(content) - 1}\uE000`);
+  return escapeHtml(rest)
+    .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\uE000(\d+)\uE000/g, (_, index: string) => `<code>${escapeHtml(code[Number(index)])}</code>`);
+};
+
+/** Split a table row on pipes that are not inside inline code. */
+const tableCells = (line: string): string[] =>
+  line
     .trim()
-    .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((cell) => cell.trim());
-}
+    .replace(/^\||\|$/g, '')
+    .split(/\|(?=(?:[^`]*`[^`]*`)*[^`]*$)/)
+    .map((cell) => formatInline(cell.trim()));
 
-function isTableSeparator(line: string): boolean {
-  return /^\|[-:\s|]+\|$/.test(line.trim());
-}
+const isTableRow = (line = ''): boolean => /^\s*\|.*\|\s*$/.test(line);
+const isTableSeparator = (line = ''): boolean => isTableRow(line) && !/[^\s|:-]/.test(line);
 
-function isTableRow(line: string): boolean {
-  const trimmed = line.trim();
-  return trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.includes('|', 1);
-}
+const LIST_ITEM = /^(?:(-)|\d+\.)\s+(.*)$/;
+const BLOCK_START = /^(?:#{2,4}\s|```|>\s?|-\s+|\d+\.\s+)/;
 
-function renderTable(lines: string[]): string {
-  const headerCells = parseTableRow(lines[0]);
-  const bodyLines = lines.slice(2);
+export function renderBlogMarkdown(markdown: string): string {
+  const lines = markdown.split('\n');
+  const html: string[] = [];
+  let i = 0;
 
-  const headerHtml = headerCells
-    .map((cell) => `<th>${formatInline(cell)}</th>`)
-    .join('');
+  while (i < lines.length) {
+    const line = lines[i];
 
-  const bodyHtml = bodyLines
-    .map((line) => {
-      const cells = parseTableRow(line);
-      const cellsHtml = cells.map((cell) => `<td>${formatInline(cell)}</td>`).join('');
-      return `<tr>${cellsHtml}</tr>`;
-    })
-    .join('');
-
-  return (
-    '<div class="blog-table-wrap overflow-x-auto my-4 -mx-1 px-1">' +
-    '<table><thead><tr>' +
-    headerHtml +
-    '</tr></thead><tbody>' +
-    bodyHtml +
-    '</tbody></table></div>'
-  );
-}
-
-function parseMarkdownTables(content: string): string {
-  const lines = content.split('\n');
-  const output: string[] = [];
-  let index = 0;
-
-  while (index < lines.length) {
-    const line = lines[index];
-    const next = lines[index + 1];
-
-    if (line && isTableRow(line) && next && isTableSeparator(next)) {
-      const tableLines: string[] = [];
-      while (index < lines.length && isTableRow(lines[index])) {
-        tableLines.push(lines[index]);
-        index += 1;
+    if (line.trim() === '') {
+      i++;
+    } else if (line.startsWith('```')) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].startsWith('```')) code.push(lines[i++]);
+      i++;
+      html.push(`<pre tabindex="0"><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+    } else if (/^#{2,4}\s/.test(line)) {
+      const level = line.indexOf(' ');
+      const text = line.slice(level + 1).trim();
+      html.push(`<h${level} id="${slugify(text)}">${formatInline(text)}</h${level}>`);
+      i++;
+    } else if (isTableRow(line) && isTableSeparator(lines[i + 1])) {
+      const head = tableCells(line).map((cell) => `<th scope="col">${cell}</th>`);
+      const rows: string[] = [];
+      i += 2;
+      while (isTableRow(lines[i])) {
+        rows.push(`<tr>${tableCells(lines[i++]).map((cell) => `<td>${cell}</td>`).join('')}</tr>`);
       }
-      output.push(renderTable(tableLines));
-      continue;
+      html.push(
+        `<div class="table-wrap" tabindex="0"><table><thead><tr>${head.join('')}</tr></thead>` +
+          `<tbody>${rows.join('')}</tbody></table></div>`
+      );
+    } else if (LIST_ITEM.test(line)) {
+      const tag = line.startsWith('-') ? 'ul' : 'ol';
+      const items: string[] = [];
+      while (i < lines.length) {
+        const match = LIST_ITEM.exec(lines[i]);
+        if (!match || (match[1] ? 'ul' : 'ol') !== tag) break;
+        items.push(`<li>${formatInline(match[2])}</li>`);
+        i++;
+      }
+      html.push(`<${tag}>${items.join('')}</${tag}>`);
+    } else if (line.startsWith('>')) {
+      const quote: string[] = [];
+      while (lines[i]?.startsWith('>')) quote.push(lines[i++].replace(/^>\s?/, ''));
+      html.push(`<blockquote><p>${formatInline(quote.join(' '))}</p></blockquote>`);
+    } else {
+      const paragraph: string[] = [line.trim()];
+      i++;
+      while (i < lines.length && lines[i].trim() !== '' && !BLOCK_START.test(lines[i]) && !isTableRow(lines[i])) {
+        paragraph.push(lines[i++].trim());
+      }
+      html.push(`<p>${formatInline(paragraph.join(' '))}</p>`);
     }
-
-    output.push(line);
-    index += 1;
   }
 
-  return output.join('\n');
-}
-
-function isBlockElement(block: string): boolean {
-  return /^<(h[1-6]|ul|ol|div|table|pre|li|blockquote)\b/i.test(block);
-}
-
-function wrapParagraphs(content: string): string {
-  return content
-    .split(/\n\n+/)
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return '';
-      if (isBlockElement(trimmed) || trimmed.includes('<table')) return trimmed;
-      if (trimmed.startsWith('<li')) {
-        return `<ul class="list-disc pl-5 mb-4 space-y-1">${trimmed}</ul>`;
-      }
-      return `<p>${trimmed.replace(/\n/g, ' ')}</p>`;
-    })
-    .filter(Boolean)
-    .join('\n');
-}
-
-/**
- * Renders blog post markdown-like content stored as plain text.
- * Content is authored in-repo (not user-supplied).
- */
-export function renderBlogMarkdown(content: string): string {
-  const codeBlocks: string[] = [];
-
-  let html = content.replace(/```(\w+)?\n([\s\S]*?)```/g, (_match, _lang, code: string) => {
-    const index = codeBlocks.length;
-    codeBlocks.push(`<pre><code>${code}</code></pre>`);
-    return `@@CODE_BLOCK_${index}@@`;
-  });
-
-  html = parseMarkdownTables(html);
-
-  html = html
-    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-    .replace(/^#### (.*$)/gm, '<h4 class="text-base font-medium mt-4 mb-2 text-foreground">$1</h4>')
-    .replace(/^- (.*$)/gm, '<li class="mb-1">$1</li>')
-    .replace(/^\d+\. (.*$)/gm, '<li class="mb-1">$1</li>');
-
-  html = formatInline(html);
-  html = wrapParagraphs(html);
-
-  html = html.replace(/@@CODE_BLOCK_(\d+)@@/g, (_match, index: string) => codeBlocks[Number(index)] ?? '');
-
-  return html;
+  return html.join('\n');
 }

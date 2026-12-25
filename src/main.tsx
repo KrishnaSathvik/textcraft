@@ -1,14 +1,29 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './index.css'
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import { matchRoute } from './routes';
+import './index.css';
 
-// Register service worker for PWA functionality
-if ('serviceWorker' in navigator) {
+const root = document.getElementById('root')!;
+const app = (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+// Built pages arrive as finished HTML. Load the script for this page first, then take over.
+void matchRoute(window.location.pathname)
+  .preload()
+  .catch(() => undefined)
+  .then(() => {
+    if (root.hasChildNodes()) hydrateRoot(root, app);
+    else createRoot(root).render(app);
+  });
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {
-      // Service worker registration is optional
+      // Working offline is optional.
     });
   });
 }
-
-createRoot(document.getElementById("root")!).render(<App />);

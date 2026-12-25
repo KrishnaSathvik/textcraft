@@ -7,10 +7,11 @@ export const toTitleCase = (text: string): string =>
     .toLowerCase()
     .replace(/(?:^|\s|-|_)\S/g, char => char.toUpperCase());
 
-export const toSentenceCase = (text: string): string => 
+/** Lowercase everything, then raise the first letter of every line and sentence. */
+export const toSentenceCase = (text: string): string =>
   text
     .toLowerCase()
-    .replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, char => char.toUpperCase());
+    .replace(/(^[^\p{L}\p{N}\n]*\p{Ll})|([.!?]["'”’)]*\s+["'“‘(]*\p{Ll})/gmu, (match) => match.toUpperCase());
 
 /**
  * Capitalize the first letter of each word and leave the rest of the word as
@@ -50,9 +51,14 @@ export const toCamelCase = (text: string): string =>
     words.map((w, i) => (i === 0 ? w : w.charAt(0).toUpperCase() + w.slice(1))).join('')
   );
 
+export const toPascalCase = (text: string): string =>
+  perLine(text, (words) => words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(''));
+
 export const toKebabCase = (text: string): string => perLine(text, (words) => words.join('-'));
 
 export const toSnakeCase = (text: string): string => perLine(text, (words) => words.join('_'));
+
+export const toConstantCase = (text: string): string => toSnakeCase(text).toUpperCase();
 
 export type CaseType = 
   | 'upper'
@@ -61,8 +67,10 @@ export type CaseType =
   | 'sentence'
   | 'capitalize'
   | 'camel'
+  | 'pascal'
   | 'kebab'
-  | 'snake';
+  | 'snake'
+  | 'constant';
 
 export const transformCase = (text: string, caseType: CaseType): string => {
   switch (caseType) {
@@ -78,6 +86,10 @@ export const transformCase = (text: string, caseType: CaseType): string => {
       return capitalizeWords(text);
     case 'camel':
       return toCamelCase(text);
+    case 'pascal':
+      return toPascalCase(text);
+    case 'constant':
+      return toConstantCase(text);
     case 'kebab':
       return toKebabCase(text);
     case 'snake':
@@ -87,13 +99,15 @@ export const transformCase = (text: string, caseType: CaseType): string => {
   }
 };
 
-export const caseOptions: { value: CaseType; label: string; description: string }[] = [
-  { value: 'sentence', label: 'Sentence case', description: 'Convert text to sentence case' },
-  { value: 'title', label: 'Title Case', description: 'Convert Text To Title Case' },
-  { value: 'lower', label: 'lowercase', description: 'convert all text to lowercase' },
-  { value: 'upper', label: 'UPPERCASE', description: 'CONVERT ALL TEXT TO UPPERCASE' },
-  { value: 'capitalize', label: 'Capitalize Words', description: 'Capitalize the first letter of each word, keep the rest as typed (NASA stays NASA)' },
-  { value: 'camel', label: 'camelCase', description: 'convertTextToCamelCase' },
-  { value: 'kebab', label: 'kebab-case', description: 'convert-text-to-kebab-case' },
-  { value: 'snake', label: 'snake_case', description: 'convert_text_to_snake_case' },
+export const caseOptions: { value: CaseType; label: string }[] = [
+  { value: 'camel', label: 'camelCase' },
+  { value: 'pascal', label: 'PascalCase' },
+  { value: 'snake', label: 'snake_case' },
+  { value: 'constant', label: 'CONSTANT_CASE' },
+  { value: 'kebab', label: 'kebab-case' },
+  { value: 'title', label: 'Title Case' },
+  { value: 'sentence', label: 'Sentence case' },
+  { value: 'capitalize', label: 'Capitalize Words' },
+  { value: 'upper', label: 'UPPERCASE' },
+  { value: 'lower', label: 'lowercase' },
 ];

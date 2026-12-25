@@ -123,79 +123,13 @@ export function sortText(
   };
 }
 
-/**
- * Get available sort options with descriptions
- */
-export const sortOptions = [
-  {
-    value: 'alphabetical-asc' as SortOption,
-    label: 'Alphabetical (A-Z)',
-    description: 'Sort lines alphabetically from A to Z'
-  },
-  {
-    value: 'alphabetical-desc' as SortOption,
-    label: 'Alphabetical (Z-A)',
-    description: 'Sort lines alphabetically from Z to A'
-  },
-  {
-    value: 'length-asc' as SortOption,
-    label: 'Length (Shortest First)',
-    description: 'Sort lines by length, shortest first'
-  },
-  {
-    value: 'length-desc' as SortOption,
-    label: 'Length (Longest First)',
-    description: 'Sort lines by length, longest first'
-  },
-  {
-    value: 'remove-duplicates' as SortOption,
-    label: 'Remove Duplicates',
-    description: 'Remove exact duplicate lines (case-sensitive), keeping original order'
-  },
-  {
-    value: 'reverse-lines' as SortOption,
-    label: 'Reverse Lines',
-    description: 'Reverse the order of all lines'
-  },
-  {
-    value: 'numbers-asc' as SortOption,
-    label: 'Numbers (Ascending)',
-    description: 'Sort lines numerically, smallest to largest'
-  },
-  {
-    value: 'numbers-desc' as SortOption,
-    label: 'Numbers (Descending)',
-    description: 'Sort lines numerically, largest to smallest'
-  }
+export const sortOptions: { value: SortOption; label: string }[] = [
+  { value: 'alphabetical-asc', label: 'Alphabetical (A-Z)' },
+  { value: 'alphabetical-desc', label: 'Alphabetical (Z-A)' },
+  { value: 'length-asc', label: 'Length (Shortest First)' },
+  { value: 'length-desc', label: 'Length (Longest First)' },
+  { value: 'numbers-asc', label: 'Numbers (Ascending)' },
+  { value: 'numbers-desc', label: 'Numbers (Descending)' },
+  { value: 'reverse-lines', label: 'Reverse Lines' },
+  { value: 'remove-duplicates', label: 'Remove Duplicates' },
 ];
-
-/**
- * Get statistics about the text
- */
-export function getTextStats(text: string) {
-  if (!text.trim()) {
-    return {
-      totalLines: 0,
-      uniqueLines: 0,
-      duplicates: 0,
-      averageLength: 0,
-      shortestLine: 0,
-      longestLine: 0
-    };
-  }
-
-  const lines = text.split('\n');
-  const uniqueLines = new Set(lines);
-  
-  const lengths = lines.map(line => line.length);
-  const averageLength = lengths.reduce((sum, len) => sum + len, 0) / lengths.length;
-
-  return {
-    totalLines: lines.length,
-    uniqueLines: uniqueLines.size,
-    duplicates: lines.length - uniqueLines.size,
-    averageLength: Math.round(averageLength),
-    shortestLine: Math.min(...lengths),
-    longestLine: Math.max(...lengths)
-  };
-}

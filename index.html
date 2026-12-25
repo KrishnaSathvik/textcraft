@@ -1,58 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TextCraft - Professional Text Processing Tools</title>
-    <meta name="description" content="TextCraft - Six professional text processing tools that run entirely in your browser. Word counter, case converter, line breaks remover, text diff checker, lorem ipsum generator, and text sorter. Fast, secure, and always available." />
-    <meta name="author" content="TextCraft" />
-    <meta name="keywords" content="text processing tools, word counter, case converter, line breaks, text diff, lorem ipsum, text sorter, online text tools, free text utilities, text analysis, character counter, text formatter, text converter, writing tools, content tools" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <link rel="canonical" href="https://www.textcraft.dev" />
-    
-    <!-- Additional SEO Meta Tags -->
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    <meta name="rating" content="General" />
-    <meta name="distribution" content="Global" />
-    <meta name="geo.region" content="US" />
-    <meta name="geo.placename" content="United States" />
-    <meta name="geo.position" content="39.50;-98.35" />
-    <meta name="ICBM" content="39.50, -98.35" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.textcraft.dev" />
-    <meta property="og:title" content="TextCraft - Professional Text Processing Tools" />
-    <meta property="og:description" content="TextCraft - Six browser-based text tools: word counter, case converter, line breaks remover, text diff checker, lorem ipsum generator, and text sorter." />
-    <meta property="og:image" content="https://www.textcraft.dev/og-image.png" />
-    <meta property="og:site_name" content="TextCraft" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.textcraft.dev" />
-    <meta name="twitter:title" content="TextCraft - Professional Text Processing Tools" />
-    <meta name="twitter:description" content="TextCraft - Professional text processing tools that run entirely in your browser. Fast, secure, and always available." />
-    <meta name="twitter:image" content="https://www.textcraft.dev/og-image.png" />
-
-    <!-- PWA -->
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#8b5cf6" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="TextCraft" />
-
-    <!-- Favicon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--page-head-->
+    <meta name="theme-color" content="#000000" />
+    <script>
+      // Set the saved theme before the first paint.
+      try {
+        if (localStorage.getItem('textcraft-ui-theme') === 'light') {
+          document.documentElement.classList.add('light');
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
-
   <body>
-    <div id="root"></div>
+    <div id="root"><!--page-body--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

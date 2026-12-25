@@ -1,283 +1,179 @@
-import { useState, useMemo } from 'react';
-import { ToolLayout } from '@/components/layouts/ToolLayout';
-import { TextArea } from '@/components/ui/TextArea';
-import { CopyButton } from '@/components/ui/CopyButton';
-import { DownloadButton } from '@/components/ui/DownloadButton';
-import { Button } from '@/components/ui/button';
-import { ToolPanel } from '@/components/tools/ToolPanel';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { diffLines, diffWords, generateUnifiedDiff, computeSimilarity, formatDiffAsText } from '@/lib/text/diff';
-import { useSEO } from '@/hooks/useSEO';
-import { RelatedTools } from '@/components/RelatedTools';
-import { SITE_URL } from '@/config/site';
-import { Trash2, ArrowLeftRight } from 'lucide-react';
-import { ToolHelpAccordion } from '@/components/tools/ToolHelpAccordion';
-import { ToolActionBar } from '@/components/tools/ToolActionBar';
-import { TOOL_GUIDES } from '@/lib/toolGuides';
-import { TOOL_HELP_CONTENT } from '@/lib/toolHelpContent';
-import { TOOL_EXAMPLES } from '@/lib/toolExamples';
-import type { ToolExample } from '@/types/tool';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { CopyButton, DownloadButton, InputActions } from '@/components/tool/actions';
+import { ToolPage } from '@/components/tool/ToolPage';
+import { Choice, Options, Panes, Stats, TextPane, Workspace } from '@/components/tool/Workspace';
+import { getTool } from '@/config/tools';
+import { toolHead } from '@/lib/head';
+import {
+  computeSimilarity,
+  diffLines,
+  diffWords,
+  formatDiffAsText,
+  formatWordDiffAsText,
+  generateUnifiedDiff,
+  type DiffResult,
+} from '@/lib/text/diff';
+
+const tool = getTool('diff-checker');
+const head = toolHead(tool);
+const EXAMPLE = {
+  original: 'Our shipping policy covers domestic orders only.\nReturns are accepted within 30 days.\nContact support for help.',
+  changed:
+    'Our shipping policy covers domestic and international orders.\nReturns are accepted within 45 days with receipt.\nContact support for help.',
+};
+
+type View = 'lines' | 'words' | 'unified';
+const VIEWS: { value: View; label: string }[] = [
+  { value: 'lines', label: 'Line diff' },
+  { value: 'words', label: 'Word diff' },
+  { value: 'unified', label: 'Unified diff' },
+];
+
+const LineView = ({ diff }: { diff: DiffResult }) => (
+  <div className="min-w-fit">
+    {diff.chunks.map((chunk, i) => (
+      <div
+        key={i}
+        className={`flex whitespace-pre-wrap [overflow-wrap:anywhere] ${
+          chunk.type === 'insert'
+            ? 'bg-added text-added-foreground'
+            : chunk.type === 'delete'
+              ? 'bg-removed text-removed-foreground'
+              : 'text-muted'
+        }`}
+      >
+        <span className="w-12 shrink-0 select-none pr-3 text-right tabular-nums" aria-hidden="true">
+          {chunk.lineNumber}
+        </span>
+        <span className="w-5 shrink-0 select-none">
+          {chunk.type === 'insert' ? '+' : chunk.type === 'delete' ? '-' : ''}
+          {chunk.type !== 'equal' && <span className="sr-only">{chunk.type === 'insert' ? ' added' : ' removed'}</span>}
+        </span>
+        <span className="min-w-0 flex-1 pr-4">{chunk.content || ' '}</span>
+      </div>
+    ))}
+  </div>
+);
+
+const WordView = ({ diff }: { diff: DiffResult }) => (
+  <p className="whitespace-pre-wrap px-4 leading-loose [overflow-wrap:anywhere]">
+    {diff.chunks.map((chunk, i) => {
+      if (chunk.type === 'equal') return <span key={i}>{chunk.content}</span>;
+      const words = chunk.content.trimEnd();
+      const gap = chunk.content.slice(words.length);
+      return (
+        <span key={i}>
+          {chunk.type === 'insert' ? (
+            <ins className="rounded bg-added px-1 py-0.5 text-added-foreground underline-offset-4">{words}</ins>
+          ) : (
+            <del className="rounded bg-removed px-1 py-0.5 text-removed-foreground">{words}</del>
+          )}
+          {gap || ' '}
+        </span>
+      );
+    })}
+  </p>
+);
 
 export default function DiffCheckerPage() {
-  const [text1, setText1] = useState('');
-  const [text2, setText2] = useState('');
-  const [diffMode, setDiffMode] = useState<'lines' | 'words'>('lines');
+  const [original, setOriginal] = useState('');
+  const [changed, setChanged] = useState('');
+  const [view, setView] = useState<View>('lines');
 
-  useSEO({
-    title: 'Text Diff Checker - Compare Two Texts Online | TextCraft',
-    description:
-      'Compare two texts side by side with line or word diff highlighting. Free online text diff checker with unified diff export.',
-    keywords: 'text diff, compare text, diff checker, text comparison',
-    canonical: `${SITE_URL}/diff-checker`,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'Text Diff Checker',
-      description: 'Compare two texts and highlight differences',
-      url: `${SITE_URL}/diff-checker`,
-      applicationCategory: 'Text Processing Tool',
-      operatingSystem: 'Web Browser',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    },
-  });
+  // Long texts take a moment to compare, so typing goes first.
+  const a = useDeferredValue(original);
+  const b = useDeferredValue(changed);
+  const ready = a !== '' && b !== '';
 
-  const diffResult = useMemo(() => {
-    if (!text1 && !text2) return null;
-    return diffMode === 'lines' ? diffLines(text1, text2) : diffWords(text1, text2);
-  }, [text1, text2, diffMode]);
-
-  const visualDiffText = useMemo(() => (diffResult ? formatDiffAsText(diffResult) : ''), [diffResult]);
-
-  const similarity = useMemo(() => computeSimilarity(text1, text2), [text1, text2]);
-
-  const unifiedDiff = useMemo(() => {
-    if (!text1 && !text2) return '';
-    return generateUnifiedDiff(text1, text2);
-  }, [text1, text2]);
-
-  const handleSwap = () => {
-    const temp = text1;
-    setText1(text2);
-    setText2(temp);
-  };
-
-  const handleClear = () => {
-    setText1('');
-    setText2('');
-  };
-
-  const renderDiff = () => {
-    if (!diffResult) return null;
-
-    return (
-      <div className="space-y-2">
-        {diffResult.chunks.map((chunk, index) => (
-          <div
-            key={index}
-            className={`px-3 py-1 text-sm font-mono leading-relaxed ${
-              chunk.type === 'equal' 
-                ? 'text-muted-foreground'
-                : chunk.type === 'insert'
-                ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500'
-                : 'bg-red-500/20 text-red-400 border-l-2 border-red-500'
-            }`}
-          >
-            <span className="inline-block w-6 text-xs text-muted-foreground mr-2">
-              {chunk.type === 'insert' ? '+' : chunk.type === 'delete' ? '-' : ' '}
-            </span>
-            {chunk.content || ' '}
-          </div>
-        ))}
-      </div>
-    );
-  };
-
-  const guide = TOOL_GUIDES['diff-checker'];
-  const help = TOOL_HELP_CONTENT['diff-checker'];
-
-  const handleFillExample = (example: ToolExample) => {
-    setText1(example.input);
-    setText2(example.input2 ?? '');
-  };
+  const diff = useMemo(() => (view === 'words' ? diffWords(a, b) : diffLines(a, b)), [a, b, view]);
+  const similarity = useMemo(() => computeSimilarity(a, b), [a, b]);
+  const output = useMemo(() => {
+    if (view === 'unified') return generateUnifiedDiff(a, b);
+    return view === 'words' ? formatWordDiffAsText(diff) : formatDiffAsText(diff);
+  }, [a, b, diff, view]);
+  const same = ready && a === b;
 
   return (
-    <ToolLayout
-      title="Text Diff Checker"
-      description="Compare two texts and highlight differences with side-by-side or unified diff views."
-      examples={TOOL_EXAMPLES['diff-checker']}
-      onFillExample={handleFillExample}
-    >
-      <div className="space-y-5 px-3 sm:px-6 pb-4">
-        <div className="space-y-4">
-        {/* Diff Mode + actions */}
-        <div className="flex flex-col gap-3">
-          <Tabs value={diffMode} onValueChange={(value) => setDiffMode(value as 'lines' | 'words')}>
-            <TabsList className="w-full sm:w-auto">
-              <TabsTrigger value="lines" className="flex-1 sm:flex-none">Line Diff</TabsTrigger>
-              <TabsTrigger value="words" className="flex-1 sm:flex-none">Word Diff</TabsTrigger>
-            </TabsList>
-          </Tabs>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            <strong className="text-foreground font-medium">Line Diff</strong> compares whole lines — best for documents and drafts.
-            {' '}<strong className="text-foreground font-medium">Word Diff</strong> highlights word-level edits within lines.
-            {' '}Similarity is measured on words in both modes.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              onClick={handleSwap}
-              disabled={!text1 && !text2}
-              size="sm"
-              className="gap-2"
-            >
-              <ArrowLeftRight className="h-4 w-4" />
-              Swap
-            </Button>
-            <Button
-              variant="outline"
-              onClick={handleClear}
-              disabled={!text1 && !text2}
-              size="sm"
-              className="gap-2"
-            >
-              <Trash2 className="h-4 w-4" />
-              Clear All
-            </Button>
-          </div>
-        </div>
-
-        {/* Text Inputs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <h3 className="font-medium text-foreground text-sm">Original Text (A)</h3>
-            <TextArea
-              value={text1}
-              onValueChange={setText1}
-              label="Original text (A)"
-              placeholder="Paste your original text here..."
-              rows={12}
-              variant="code"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-medium text-foreground text-sm">Modified Text (B)</h3>
-            <TextArea
-              value={text2}
-              onValueChange={setText2}
-              label="Modified text (B)"
-              placeholder="Paste your modified text here..."
-              rows={12}
-              variant="code"
-            />
-          </div>
-        </div>
-
-        {/* Empty state */}
-        {!text1 && !text2 && (
-          <div className="tool-surface border-dashed p-8 text-center">
-            <p className="text-sm text-muted-foreground mb-1">
-              Paste text in both areas above to compare versions side by side.
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Differences highlight in real time as you type.
-            </p>
-          </div>
-        )}
-
-        {/* Diff Results */}
-        {diffResult && (
-          <>
-            {/* Stats */}
-            <ToolPanel title="Diff summary">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
-                  <div className="bg-green-500/10 rounded-lg p-2 sm:p-3 border border-green-500/20">
-                    <div className="text-lg sm:text-2xl font-bold text-green-400">+{diffResult.additions}</div>
-                    <div className="text-xs sm:text-sm text-muted-foreground">Additions</div>
-                  </div>
-                  <div className="bg-red-500/10 rounded-lg p-2 sm:p-3 border border-red-500/20">
-                    <div className="text-lg sm:text-2xl font-bold text-red-400">-{diffResult.deletions}</div>
-                    <div className="text-xs sm:text-sm text-muted-foreground">Deletions</div>
-                  </div>
-                  <div className="bg-yellow-500/10 rounded-lg p-2 sm:p-3 border border-yellow-500/20">
-                    <div className="text-lg sm:text-2xl font-bold text-yellow-400">{diffResult.changes}</div>
-                    <div className="text-xs sm:text-sm text-muted-foreground">Changes</div>
-                  </div>
-                  <div className="bg-blue-500/10 rounded-lg p-2 sm:p-3 border border-blue-500/20">
-                    <div className="text-lg sm:text-2xl font-bold text-blue-400">
-                      {similarity}%
-                    </div>
-                    <div className="text-xs sm:text-sm text-muted-foreground">Similarity</div>
-                  </div>
-                </div>
-            </ToolPanel>
-
-            {/* Diff Views */}
-            <Tabs defaultValue="visual">
-              <TabsList className="w-full sm:w-auto">
-                <TabsTrigger value="visual" className="flex-1 sm:flex-none">Visual Diff</TabsTrigger>
-                <TabsTrigger value="unified" className="flex-1 sm:flex-none">Unified Diff</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="visual" className="space-y-4">
-                <ToolPanel
-                  title="Visual differences"
-                  bodyClassName="max-h-96 overflow-y-auto"
-                  headerExtra={
-                    <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-                      <CopyButton text={visualDiffText} disabled={!visualDiffText} size="sm" />
-                      <DownloadButton
-                        content={visualDiffText}
-                        filename="diff.txt"
-                        disabled={!visualDiffText}
-                        size="sm"
-                      />
-                    </div>
-                  }
-                >
-                    {renderDiff()}
-                </ToolPanel>
-              </TabsContent>
-
-              <TabsContent value="unified" className="space-y-4">
-                <ToolPanel
-                  title="Unified diff format"
-                  headerExtra={
-                    <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-                      <CopyButton text={unifiedDiff} disabled={!unifiedDiff} size="sm" />
-                      <DownloadButton 
-                        content={unifiedDiff} 
-                        filename="diff.patch" 
-                        disabled={!unifiedDiff}
-                        size="sm"
-                      />
-                    </div>
-                  }
-                >
-                    <pre className="text-sm bg-code-bg p-4 rounded border border-border overflow-x-auto font-mono">
-                      {unifiedDiff || 'No differences found'}
-                    </pre>
-                </ToolPanel>
-              </TabsContent>
-            </Tabs>
-          </>
-        )}
-
-        </div>
-
-
-        <RelatedTools
-          tools={[{ name: 'Word Counter', path: '/word-counter' }]}
-          blogPost={{ title: guide.title, slug: guide.slug }}
+    <ToolPage tool={tool} head={head}>
+      <Workspace>
+        <Options>
+          <Choice<View> legend="Show as" value={view} options={VIEWS} onChange={setView} />
+          <button
+            type="button"
+            className="btn border border-control bg-background hover:bg-selected"
+            disabled={!original && !changed}
+            onClick={() => {
+              setOriginal(changed);
+              setChanged(original);
+            }}
+          >
+            Swap sides
+          </button>
+        </Options>
+        <Panes>
+          <TextPane
+            label="Original"
+            value={original}
+            onChange={setOriginal}
+            placeholder="Paste the old version"
+            className="sm:!min-h-56"
+            actions={
+              <InputActions
+                hasText={!!original || !!changed}
+                onExample={() => {
+                  setOriginal(EXAMPLE.original);
+                  setChanged(EXAMPLE.changed);
+                }}
+                onClear={() => {
+                  setOriginal('');
+                  setChanged('');
+                }}
+              />
+            }
+          />
+          <TextPane
+            label="New version"
+            value={changed}
+            onChange={setChanged}
+            placeholder="Paste the new version"
+            className="sm:!min-h-56"
+          />
+        </Panes>
+        <Stats
+          items={[
+            { label: 'Added', value: ready ? diff.additions : 0 },
+            { label: 'Removed', value: ready ? diff.deletions : 0 },
+            { label: 'Similarity', value: ready ? `${similarity}%` : '-' },
+          ]}
         />
-
-        <ToolHelpAccordion
-          toolName="Text Diff Checker"
-          howToSteps={help.howToSteps}
-          whyUseItems={help.whyUseItems}
-          keyFeatures={help.keyFeatures}
-        />
-      </div>
-    </ToolLayout>
+        <section aria-label="Differences" className="bg-raised">
+          <div className="flex min-h-12 items-center justify-between gap-2 border-b py-1 pl-4 pr-1.5">
+            <h2 className="text-sm font-medium tracking-normal">Differences</h2>
+            <div className="flex items-center">
+              <CopyButton text={ready ? output : ''} />
+              <DownloadButton text={ready ? output : ''} filename={view === 'unified' ? 'changes.patch' : 'changes.txt'} />
+            </div>
+          </div>
+          {diff.approximate && ready && (
+            <p className="border-b px-4 py-3 text-sm text-muted">
+              These texts differ too much to match up piece by piece, so the changed part is shown as one block.
+            </p>
+          )}
+          <div className="max-h-[32rem] min-h-28 overflow-auto py-4 font-mono text-sm leading-relaxed">
+            {!ready ? (
+              <p className="px-4 font-sans text-muted">Paste text on both sides to see what changed.</p>
+            ) : same ? (
+              <p className="px-4 font-sans">The two texts are identical.</p>
+            ) : view === 'unified' ? (
+              <pre className="px-4 font-mono">{output}</pre>
+            ) : view === 'words' ? (
+              <WordView diff={diff} />
+            ) : (
+              <LineView diff={diff} />
+            )}
+          </div>
+        </section>
+      </Workspace>
+    </ToolPage>
   );
 }

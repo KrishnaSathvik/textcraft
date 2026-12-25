@@ -1,73 +1,39 @@
-import { SITE_NAME, SITE_URL } from '@/config/site';
-import {
-  ALLOW_TRAINING_CRAWLERS,
-  DISCOVERY_ABOUT,
-  DISCOVERY_GUIDES,
-  DISCOVERY_TOOLS,
-  SEARCH_CRAWLERS,
-  SITE_SUMMARY,
-  TRAINING_CRAWLERS,
-} from '@/config/discovery';
+import { PAGES_UPDATED, SITE_NAME, SITE_URL } from '@/config/site';
+import { TOOLS } from '@/config/tools';
+import { GUIDES } from '@/lib/guides';
 import { SISTER_SITES } from '@/lib/sisterSites';
 
-export interface RobotsTxtOptions {
-  allowTraining?: boolean;
-}
+/** Set to false to keep public pages out of model training. Search crawlers stay allowed. */
+const ALLOW_TRAINING_CRAWLERS = true;
+const SEARCH_CRAWLERS = ['Googlebot', 'OAI-SearchBot', 'Claude-SearchBot', 'Claude-User'];
+const TRAINING_CRAWLERS = ['GPTBot', 'ClaudeBot', 'Google-Extended'];
 
-function formatSummary(summary: string): string {
-  return summary.trim().split('\n').join('\n> ');
-}
-
-function linkList(
-  items: readonly { name: string; path: string; description?: string }[]
-): string {
-  return items
-    .map((item) => {
-      const href = `${SITE_URL}${item.path}`;
-      return item.description
-        ? `- [${item.name}](${href}): ${item.description}`
-        : `- [${item.name}](${href})`;
-    })
-    .join('\n');
-}
-
-function crawlerBlocks(agents: readonly string[], allow: boolean): string {
-  const directive = allow ? 'Allow: /' : 'Disallow: /';
-  return agents.map((agent) => `User-agent: ${agent}\n${directive}`).join('\n\n');
-}
+const link = (name: string, url: string, text: string) => `- [${name}](${url}): ${text}`;
 
 export function buildLlmsTxt(): string {
-  const relatedList = SISTER_SITES.map(
-    (site) => `- [${site.name}](${site.url}): ${site.blurb}`
-  ).join('\n');
-
   return `# ${SITE_NAME}
 
-> ${formatSummary(SITE_SUMMARY)}
+> Text tools for developers and writers. They run in the browser, and pasted text is not uploaded.
 
 ## Tools
 
-${linkList(DISCOVERY_TOOLS)}
+${TOOLS.map((t) => link(t.name, SITE_URL + t.path, t.summary)).join('\n')}
 
 ## Guides
 
-${linkList(DISCOVERY_GUIDES)}
-
-## About
-
-${linkList(DISCOVERY_ABOUT)}
+${link('All guides', `${SITE_URL}/blog`, 'Every guide, grouped by tool.')}
+${GUIDES.map((g) => link(g.title, SITE_URL + g.path, g.description)).join('\n')}
 
 ## Related sites
 
-${relatedList}
+${SISTER_SITES.map((s) => link(s.name, s.url, s.blurb)).join('\n')}
 `;
 }
 
-export function buildRobotsTxt({
-  allowTraining = ALLOW_TRAINING_CRAWLERS,
-}: RobotsTxtOptions = {}): string {
-  const trainingPolicy = allowTraining ? 'allow' : 'disallow';
+const crawlerRules = (agents: string[], allow: boolean): string =>
+  agents.map((agent) => `User-agent: ${agent}\n${allow ? 'Allow' : 'Disallow'}: /`).join('\n\n');
 
+export function buildRobotsTxt({ allowTraining = ALLOW_TRAINING_CRAWLERS } = {}): string {
   return `# ${SITE_NAME}
 # ${SITE_URL}
 
@@ -75,11 +41,26 @@ User-agent: *
 Allow: /
 
 # Search and discovery
-${crawlerBlocks(SEARCH_CRAWLERS, true)}
+${crawlerRules(SEARCH_CRAWLERS, true)}
 
-# Training — separate from search. Currently: ${trainingPolicy}
-${crawlerBlocks(TRAINING_CRAWLERS, allowTraining)}
+# Training, separate from search. Currently: ${allowTraining ? 'allow' : 'disallow'}
+${crawlerRules(TRAINING_CRAWLERS, allowTraining)}
 
 Sitemap: ${SITE_URL}/sitemap.xml
+`;
+}
+
+export function buildSitemap(): string {
+  const newestGuide = GUIDES.map((g) => g.updated).sort().pop() ?? PAGES_UPDATED;
+  const pages = [
+    { path: '/', updated: PAGES_UPDATED },
+    ...TOOLS.map((t) => ({ path: t.path, updated: PAGES_UPDATED })),
+    { path: '/blog', updated: newestGuide },
+    ...GUIDES.map((g) => ({ path: g.path, updated: g.updated })),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}
+</urlset>
 `;
 }

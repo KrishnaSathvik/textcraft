@@ -1,7 +1,7 @@
 ---
 title: Sort lines in VS Code, Notepad++ and the terminal
 seoTitle: How to Sort Lines in VS Code, Notepad++ and the Terminal
-description: Sort lines alphabetically or by number in VS Code, Notepad++, PowerShell and with the sort command, and find out why each one puts the same list in a different order.
+description: Sort lines alphabetically or by number in VS Code, Notepad++, PowerShell and the terminal, and see why each one puts the same list in a different order.
 tool: text-sorter
 date: 2026-12-25
 updated: 2026-12-25

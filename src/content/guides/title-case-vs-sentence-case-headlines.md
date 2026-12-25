@@ -1,7 +1,7 @@
 ---
 title: Title case vs sentence case
-seoTitle: "Title Case vs Sentence Case: Which to Use for Headings and Buttons"
-description: The difference between title case and sentence case, which small words stay lowercase in AP, APA and Chicago style, and what to use for headlines, buttons and menus.
+seoTitle: "Title Case vs Sentence Case: Which to Use and When"
+description: The difference between title case and sentence case, which small words stay lowercase in AP, APA and Chicago style, and what to use for headlines and buttons.
 tool: case-converter
 date: 2026-06-24
 updated: 2026-12-25

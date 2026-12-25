@@ -1,7 +1,7 @@
 ---
 title: How to compare two versions of a text
 seoTitle: How to Compare Two Texts and Find the Differences
-description: Find what changed between two versions of an article, contract or config file. When to use a line or word comparison, and how to do it in Word, Google Docs and Git.
+description: Find what changed between two versions of an article, contract or config file. When to compare by line or by word, and the steps in Word, Google Docs and Git.
 tool: diff-checker
 date: 2026-06-24
 updated: 2026-12-25

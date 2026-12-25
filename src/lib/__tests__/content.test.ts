@@ -38,7 +38,7 @@ describe('page heads', () => {
   it('keeps titles and descriptions short enough for search results', () => {
     for (const head of heads) {
       expect(head.title.length, head.title).toBeLessThanOrEqual(70);
-      expect(head.description.length, head.description).toBeLessThanOrEqual(170);
+      expect(head.description.length, head.description).toBeLessThanOrEqual(160);
       expect(head.description.length, head.description).toBeGreaterThanOrEqual(100);
     }
   });

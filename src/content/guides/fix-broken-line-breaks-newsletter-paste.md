@@ -1,6 +1,6 @@
 ---
 title: Fix broken lines when pasting into newsletters
-seoTitle: Fix Line Breaks When Pasting Into Substack, Mailchimp or WordPress
+seoTitle: Fix Line Breaks When Pasting Into Substack or Mailchimp
 description: Pasted text full of short lines or double gaps in Substack, Beehiiv, Mailchimp or WordPress? How to clean it before you paste, and what to check before sending.
 tool: line-breaks
 date: 2026-06-24

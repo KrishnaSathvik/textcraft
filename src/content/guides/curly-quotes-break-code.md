@@ -1,7 +1,7 @@
 ---
 title: Fix curly quotes that break code
 seoTitle: "Smart Quotes in Code: Fix the Error and Turn Them Off"
-description: Code copied from Word, Google Docs or a web page often fails because its quotes are curly. See the error messages, replace the quotes safely and stop it happening.
+description: Code copied from Word, Google Docs or a web page often fails because of curly quotes. See the error messages, replace the quotes safely and stop it happening.
 tool: line-breaks
 date: 2026-12-25
 updated: 2026-12-25

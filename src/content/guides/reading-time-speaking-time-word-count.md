@@ -1,7 +1,7 @@
 ---
 title: Reading and speaking time from word count
 seoTitle: Words to Minutes, Reading Time and Speaking Time Chart
-description: Tables that turn word count into minutes of silent reading and speaking, how many words fit in a 5, 10 or 20 minute talk, and when the estimate is off.
+description: How long to read 500 words, silently or out loud, with charts for 300 to 3,000 words and the word count you need for a 5, 10 or 20 minute talk.
 tool: word-counter
 date: 2026-06-24
 updated: 2026-12-25

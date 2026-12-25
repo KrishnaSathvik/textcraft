@@ -1,7 +1,7 @@
 ---
 title: Remove duplicate lines and keep the order
 seoTitle: Remove Duplicate Lines Without Sorting (Keep the Order)
-description: Delete repeated lines without sorting the list in VS Code, Notepad++, Excel, Google Sheets, awk, PowerShell, Python or online, and find out why some copies stay.
+description: Delete repeated lines without sorting the list in VS Code, Notepad++, Excel, Google Sheets, awk, PowerShell or Python, and find out why some copies stay.
 tool: text-sorter
 date: 2026-12-25
 updated: 2026-12-25

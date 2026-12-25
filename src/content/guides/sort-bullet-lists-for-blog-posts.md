@@ -1,7 +1,7 @@
 ---
 title: How to sort and clean bullet lists
 seoTitle: How to Sort a Bullet List Alphabetically and Remove Duplicates
-description: Put a bullet list, resource list or glossary in alphabetical order, remove repeated entries, and get it back into WordPress, Notion or Google Docs with its bullets.
+description: Put a bullet list, resource list or glossary in alphabetical order, remove repeats, and get it back into WordPress, Notion or Google Docs with its bullets.
 tool: text-sorter
 date: 2026-06-24
 updated: 2026-12-25
